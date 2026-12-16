@@ -1,4 +1,4 @@
-import { ArrowUpRight, Copy, FileText, Mail } from "lucide-react";
+import { ArrowUpRight, Copy, Mail } from "lucide-react";
 import { PROFILE } from "../../data/portfolioData";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { SpotlightCard } from "./SpotlightCard";
@@ -14,7 +14,6 @@ export function Footer({ onCopyEmail }: FooterProps) {
     { label: "Google Skills (Diamond)", href: PROFILE.skillsGoogle, icon: ArrowUpRight },
     { label: "Google Developer Program", href: PROFILE.googleDev, icon: ArrowUpRight },
     { label: "Codeforces (@roysarvesh)", href: PROFILE.codeforces, icon: ArrowUpRight },
-    { label: "IJISIE ECC Paper (PDF)", href: PROFILE.researchPaperUrl, icon: FileText },
   ];
 
   return (

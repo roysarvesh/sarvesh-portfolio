@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Award,
   BadgeCheck,
-  BookOpen,
   ChevronDown,
   ChevronUp,
   Code2,
@@ -114,12 +113,11 @@ export function QualificationsVault({ onInteract }: QualificationsVaultProps) {
             FIG_005 // VERIFIED QUALIFICATIONS &amp; CREDENTIALS LEDGER
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
-            Cloud Badges, Enterprise Certifications &amp; Research
+            Cloud Badges, Enterprise Certifications &amp; Competitive Coding
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-400">
             Verified credentials across Google Cloud Skills, Google Developer Program,
-            Celonis, Oracle Cloud Infrastructure, Alteryx, HackerRank, Codeforces, and
-            peer-reviewed cryptographic research.
+            Celonis, Oracle Cloud Infrastructure, Alteryx, HackerRank, and Codeforces.
           </p>
         </motion.div>
 
@@ -387,7 +385,7 @@ export function QualificationsVault({ onInteract }: QualificationsVaultProps) {
                       rel="noreferrer"
                       className="mt-3 inline-flex items-center gap-1 font-mono text-[11px] text-indigo-300 transition-colors hover:text-indigo-200"
                     >
-                      <span>View Credential / Paper</span>
+                      <span>View Credential</span>
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   )}
@@ -396,12 +394,12 @@ export function QualificationsVault({ onInteract }: QualificationsVaultProps) {
             </div>
           </SpotlightCard>
 
-          {/* Codeforces & Academic Research Card */}
+          {/* Codeforces & Competitive Coding Card */}
           <SpotlightCard accent="indigo" className="flex flex-col justify-between p-6">
             <div>
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-indigo-400">
                 <Code2 className="h-4 w-4" />
-                <span>ALGORITHMS &amp; RESEARCH</span>
+                <span>ALGORITHMS &amp; COMPETITIVE CODING</span>
               </div>
 
               {/* Codeforces Card */}
@@ -447,28 +445,14 @@ export function QualificationsVault({ onInteract }: QualificationsVaultProps) {
                 )}
               </div>
 
-              {/* Research Publication Card */}
               <div className="mt-3 rounded-xl border border-white/[0.08] bg-[#09090B]/80 p-4">
-                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-emerald-400">
-                  <BookOpen className="h-3.5 w-3.5" />
-                  <span>Published Research (IJISIE)</span>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+                  Core Problem-Solving Focus
                 </div>
-                <h4 className="mt-1.5 text-sm font-semibold text-zinc-100">
-                  ECC-Secured Challenge-Response Protocol for Keyless Vehicle Access
-                </h4>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                  Mitigates relay and replay attacks on automotive passive keyless entry
-                  systems using Elliptic Curve Cryptography.
+                <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                  Graph algorithms, dynamic programming, relational query optimization
+                  (5-Star SQL), and deterministic systems design in Python &amp; C++.
                 </p>
-                <a
-                  href={PROFILE.researchPaperUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] text-emerald-300 hover:text-emerald-200"
-                >
-                  <span>Read IJISIE Vol. 1 Issue 1 PDF</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
               </div>
             </div>
 

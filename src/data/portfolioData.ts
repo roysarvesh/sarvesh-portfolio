@@ -22,7 +22,6 @@ export const PROFILE = {
   googleDev: "https://me.developers.google.com/u/sarveshkumarroy_lingayasviydap",
   codeforces: "https://codeforces.com/profile/roysarvesh",
   codeforcesHandle: "roysarvesh",
-  researchPaperUrl: "https://www.lingayasvidyapeeth.edu.in/IJISIE/papers/vol1_1/1.pdf",
   summary:
     "I architect deterministic-first AI agent orchestration (LangGraph, MCP, RAG), enterprise process intelligence pipelines (Celonis, Alteryx, GCP/Firebase), and real-time OpenCV deep learning backends that ship cleanly from notebook to production.",
   heroMetrics: [
@@ -860,18 +859,9 @@ export const ENTERPRISE_CERTIFICATIONS: CertificationEntry[] = [
     link: "https://www.hackerrank.com/sarveshkumarroy2",
   },
   {
-    title: "ECC-Secured Challenge-Response Protocol for Keyless Vehicle Access",
-    issuer: "IJISIE Journal (Vol. 1, Issue 1) · Lingaya's Vidyapeeth",
-    category: "Internship & Research",
-    periodOrStatus: "Published Paper",
-    highlight: "Lightweight elliptic-curve cryptographic challenge-response protocol for automotive access.",
-    accent: "indigo",
-    link: "https://www.lingayasvidyapeeth.edu.in/IJISIE/papers/vol1_1/1.pdf",
-  },
-  {
     title: "Deep Learning Project Intern (Speech-to-Image) & Sustainability / DS Internships",
     issuer: "Infosys Springboard · OPPO India (1M1B / IBM SkillsBuild) · Slash Mark",
-    category: "Internship & Research",
+    category: "Internships",
     periodOrStatus: "2024 – 2025",
     highlight: "Real-time Speech-to-Image DL pipeline, IBM/1M1B urban sustainability analytics, and ML modeling.",
     accent: "indigo",
@@ -993,15 +983,14 @@ export const FALLBACK_REPOS: RepoItem[] = [
   {
     name: "ECC-SECURED-CHALLENGE-RESPONSE-PROTOCOL-FOR-KEYLESS-VEHICLE-ACCESS-",
     description:
-      "Published cryptographic protocol implementation & IJISIE research paper securing keyless vehicle entry against relay attacks using Elliptic Curve Cryptography.",
+      "Cryptographic protocol implementation securing keyless vehicle entry against relay attacks using Elliptic Curve Cryptography.",
     language: "Python",
     domain: "systems",
-    topics: ["cryptography", "ecc", "vehicle-security", "research"],
+    topics: ["cryptography", "ecc", "vehicle-security"],
     stars: 0,
     forks: 0,
     updatedAt: "2026-12-16T10:01:36Z",
     url: "https://github.com/roysarvesh/ECC-SECURED-CHALLENGE-RESPONSE-PROTOCOL-FOR-KEYLESS-VEHICLE-ACCESS-",
-    homepageUrl: "https://www.lingayasvidyapeeth.edu.in/IJISIE/papers/vol1_1/1.pdf",
   },
   {
     name: "Agentic-Ai-for-sellers",

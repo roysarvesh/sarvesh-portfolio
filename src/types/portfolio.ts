@@ -127,7 +127,7 @@ export interface BadgeItem {
 export interface CertificationEntry {
   title: string;
   issuer: string;
-  category: "Process Mining & ETL" | "Cloud & GenAI" | "Databases & Analytics" | "Internship & Research";
+  category: "Process Mining & ETL" | "Cloud & GenAI" | "Databases & Analytics" | "Internships";
   periodOrStatus: string;
   highlight: string;
   accent: AccentTone;

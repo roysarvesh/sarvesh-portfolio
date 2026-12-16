@@ -35,7 +35,7 @@ Four 60fps HTML5 Canvas 2D & WebAudio exhibits inspired by open-source animation
 2. **Creative-Coding Workbench (`#workbench`)** — Interactive HTML5 Canvas exhibits (`01`–`04`).
 3. **Technical Architecture Bento Grid (`#pillars`)** — Filterable stack across **Agentic AI & GenAI**, **Data Engineering & Process Mining**, and **AI/ML & Computer Vision** (zero skill percentage bars).
 4. **Interactive Architecture Case Studies (`#projects`)** — 6 flagship systems opening a slide-over **System Blueprint Drawer** with toggleable SVG node graphs and monospace ASCII architecture diagrams.
-5. **Verified Qualifications Ledger (`#qualifications`)** — Google Skills (**Diamond League · 27,029 pts · 43 badges**), Google Developer Program (**Premium Tier · Gemini Agent Ready · 38 badges**), Celonis Rising Star, OCI 2025 GenAI & Data Science Pro, Alteryx Core, HackerRank 5-Star SQL, Codeforces `@roysarvesh`, and IJISIE ECC cryptography research paper.
+5. **Verified Qualifications Ledger (`#qualifications`)** — Google Skills (**Diamond League · 27,029 pts · 43 badges**), Google Developer Program (**Premium Tier · Gemini Agent Ready · 38 badges**), Celonis Rising Star, OCI 2025 GenAI & Data Science Pro, Alteryx Core, HackerRank 5-Star SQL, and Codeforces `@roysarvesh`.
 6. **Live GitHub Repository Explorer (`#repositories`)** — Hydrates public repos dynamically from `api.github.com/users/roysarvesh/repos` with curated README fallback.
 
 ---
