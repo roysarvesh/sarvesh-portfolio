@@ -229,6 +229,7 @@ async function main() {
     if (prev) {
       merged.push({
         ...prev,
+        ...(repo.description && !prev.featured ? { tagline: repo.description } : {}),
         updatedAt: repo.pushed_at || repo.updated_at || prev.updatedAt,
         stack: Array.isArray(prev.stack) ? prev.stack.slice(0, 4) : [],
       });

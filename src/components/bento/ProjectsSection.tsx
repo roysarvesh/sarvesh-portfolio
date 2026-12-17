@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, FolderGit2, Layers, Search } from "lucide-react";
 import { PROJECTS } from "../../data/portfolioData";
 import type { GeneratedProject, ProjectCategory, RepoCodeStatus } from "../../types/portfolio";
@@ -72,29 +72,39 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Project scope">
-          <button
-            type="button"
-            onClick={() => setScope("featured")}
-            className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
-              scope === "featured"
-                ? "border-indigo-600/40 bg-indigo-500/10 text-indigo-800 dark:border-indigo-400/40 dark:bg-indigo-500/15 dark:text-indigo-200"
-                : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            Featured ({featuredCount})
-          </button>
-          <button
-            type="button"
-            onClick={() => setScope("all")}
-            className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
-              scope === "all"
-                ? "border-emerald-600/40 bg-emerald-500/10 text-emerald-800 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-200"
-                : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            All Public Repos ({PROJECTS.length})
-          </button>
+        <div
+          className="inline-flex rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1"
+          role="group"
+          aria-label="Project scope"
+        >
+          {(["featured", "all"] as const).map((mode) => {
+            const active = scope === mode;
+            const label =
+              mode === "featured"
+                ? `Featured (${featuredCount})`
+                : `All Public Repos (${PROJECTS.length})`;
+            return (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => setScope(mode)}
+                className={`relative rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  active
+                    ? "text-[var(--text-primary)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {active ? (
+                  <motion.span
+                    layoutId="project-scope-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-lg border border-indigo-600/35 bg-indigo-500/10 dark:border-indigo-400/35 dark:bg-indigo-500/15"
+                  />
+                ) : null}
+                <span className="relative z-10">{label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -109,13 +119,20 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 aria-selected={active}
                 type="button"
                 onClick={() => setCategory(tab.id)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`relative rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? "border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)]"
+                    ? "border-[var(--border-strong)] text-[var(--text-primary)]"
                     : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 }`}
               >
-                {tab.label}
+                {active ? (
+                  <motion.span
+                    layoutId="project-category-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-lg bg-[var(--bg-elevated)]"
+                  />
+                ) : null}
+                <span className="relative z-10">{tab.label}</span>
               </button>
             );
           })}
@@ -140,104 +157,107 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         ) : null}
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {visibleProjects.map((project, idx) => {
-          const accent = project.category === "data" ? "emerald" : "indigo";
-          const tags = project.stack.slice(0, 4);
+      <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <AnimatePresence mode="popLayout">
+          {visibleProjects.map((project, idx) => {
+            const accent = project.category === "data" ? "emerald" : "indigo";
+            const tags = project.stack.slice(0, 4);
 
-          return (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
-              transition={{ duration: 0.25, delay: Math.min(idx, 5) * 0.04 }}
-            >
-              <SpotlightCard accent={accent} className="h-full p-6 sm:p-8">
-                <div className="flex h-full flex-col justify-between gap-6">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-[var(--accent-indigo)]">
-                        {project.domainTag}
-                      </span>
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
-                          project.codeStatus === "verified"
-                            ? "border-emerald-600/30 bg-emerald-500/10 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200"
-                            : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-muted)]"
-                        }`}
-                      >
-                        {statusLabel(project.codeStatus)}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3 text-xl font-bold leading-snug text-[var(--text-primary)] break-words">
-                      {project.title}
-                    </h3>
-
-                    <p className="mt-1 flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] break-all sm:break-words">
-                      <FolderGit2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span>{project.repoName}</span>
-                    </p>
-
-                    <p className="mt-4 max-w-[65ch] text-base leading-[1.65] text-[var(--text-secondary)]">
-                      {renderWithInlineCode(project.tagline)}
-                    </p>
-                  </div>
-
-                  <div className="space-y-5">
-                    <div className="flex flex-wrap gap-2">
-                      {tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--text-secondary)]"
-                        >
-                          {tag}
+            return (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.22, delay: Math.min(idx, 5) * 0.03 }}
+              >
+                <SpotlightCard accent={accent} className="h-full p-6 sm:p-8">
+                  <div className="flex h-full flex-col justify-between gap-6">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold text-[var(--accent-indigo)]">
+                          {project.domainTag}
                         </span>
-                      ))}
+                        <span
+                          className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
+                            project.codeStatus === "verified"
+                              ? "border-emerald-600/30 bg-emerald-500/10 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200"
+                              : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-muted)]"
+                          }`}
+                        >
+                          {statusLabel(project.codeStatus)}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3 text-xl font-bold leading-snug text-[var(--text-primary)] break-words">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-1 flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] break-all sm:break-words">
+                        <FolderGit2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>{project.repoName}</span>
+                      </p>
+
+                      <p className="mt-4 max-w-[65ch] text-base leading-[1.65] text-[var(--text-secondary)]">
+                        {renderWithInlineCode(project.tagline)}
+                      </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-4 text-sm font-semibold">
-                      <button
-                        id={`open-project-${project.id}`}
-                        type="button"
-                        onClick={() => onSelectProject(project)}
-                        className="inline-flex items-center gap-1.5 text-[var(--accent-indigo)] hover:underline"
-                      >
-                        <Layers className="h-4 w-4" aria-hidden="true" />
-                        <span>Inspect Modules</span>
-                      </button>
+                    <div className="space-y-5">
+                      <div className="flex flex-wrap gap-2">
+                        {tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--text-secondary)]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
 
-                      <div className="flex items-center gap-4">
-                        {project.liveUrl ? (
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-4 text-sm font-semibold">
+                        <button
+                          id={`open-project-${project.id}`}
+                          type="button"
+                          onClick={() => onSelectProject(project)}
+                          className="inline-flex items-center gap-1.5 text-[var(--accent-indigo)] hover:underline"
+                        >
+                          <Layers className="h-4 w-4" aria-hidden="true" />
+                          <span>Inspect Modules</span>
+                        </button>
+
+                        <div className="flex items-center gap-4">
+                          {project.liveUrl ? (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 text-[var(--accent-emerald)] hover:underline"
+                            >
+                              <span>Live</span>
+                              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                            </a>
+                          ) : null}
                           <a
-                            href={project.liveUrl}
+                            href={project.repoUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-[var(--accent-emerald)] hover:underline"
+                            className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
                           >
-                            <span>Live</span>
+                            <span>GitHub</span>
                             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                           </a>
-                        ) : null}
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
-                        >
-                          <span>GitHub</span>
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </SpotlightCard>
-            </motion.div>
-          );
-        })}
-      </div>
+                </SpotlightCard>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </motion.div>
     </section>
   );
 }

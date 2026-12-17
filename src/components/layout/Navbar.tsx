@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Command, Menu, Moon, Sun, Terminal, X } from "lucide-react";
 import type { ThemeMode } from "../../types/portfolio";
 
@@ -17,6 +18,12 @@ const NAV_LINKS = [
 
 export function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-nav)] backdrop-blur-xl transition-colors duration-200">
@@ -25,7 +32,7 @@ export function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: NavbarPro
           href="#top"
           className="group flex min-w-0 items-center gap-2.5 rounded-lg py-0.5 text-sm font-semibold tracking-tight text-[var(--text-primary)]"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-indigo-500/35 bg-indigo-500/10 text-indigo-700 dark:border-indigo-400/35 dark:bg-indigo-500/15 dark:text-indigo-200 transition-colors group-hover:border-indigo-500/60">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-indigo-500/35 bg-indigo-500/10 text-indigo-700 dark:border-indigo-400/35 dark:bg-indigo-500/15 dark:text-indigo-200 transition-transform duration-200 group-hover:scale-105 group-hover:border-indigo-500/60">
             <Terminal className="h-4 w-4" aria-hidden="true" />
           </span>
           <span className="truncate font-semibold text-[var(--text-primary)]">
@@ -91,6 +98,13 @@ export function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: NavbarPro
           </button>
         </div>
       </div>
+
+      {/* Precision Scroll Progress Indicator */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX, transformOrigin: "0%" }}
+        className="h-[2px] w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500"
+      />
 
       {mobileMenuOpen ? (
         <div

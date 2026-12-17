@@ -1,4 +1,5 @@
 import { useRef, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 interface SpotlightCardProps {
   children: ReactNode;
@@ -18,6 +19,7 @@ export function SpotlightCard({
   id,
 }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     const el = ref.current;
@@ -39,11 +41,13 @@ export function SpotlightCard({
   };
 
   return (
-    <div
+    <motion.div
       id={id}
       ref={ref}
       onMouseMove={handleMouseMove}
       onClick={onClick}
+      whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+      transition={{ type: "spring", stiffness: 320, damping: 26 }}
       role={asButton ? "button" : undefined}
       tabIndex={asButton ? 0 : undefined}
       onKeyDown={
@@ -62,6 +66,6 @@ export function SpotlightCard({
       } ${className}`}
     >
       <div className="relative z-10 h-full">{children}</div>
-    </div>
+    </motion.div>
   );
 }
