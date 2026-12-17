@@ -1,264 +1,178 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Activity, Cpu, GitBranch, Layers } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Activity, ArrowRight, Cpu, Database, Eye, Terminal } from "lucide-react";
 import { PIPELINE_MODES } from "../../data/portfolioData";
-import type { PipelineModeId, PipelineNode } from "../../types/portfolio";
-import { SpotlightCard } from "../layout/SpotlightCard";
+import type { PipelineModeKey } from "../../types/portfolio";
 
-function buildCubicPath(from: PipelineNode, to: PipelineNode): string {
-  const startX = from.x + 56;
-  const startY = from.y;
-  const endX = to.x - 56;
-  const endY = to.y;
-  const midX = (startX + endX) / 2;
-  return `M ${startX} ${startY} C ${midX} ${startY}, ${midX} ${endY}, ${endX} ${endY}`;
-}
+const MODE_KEYS: PipelineModeKey[] = ["solvogrid", "process", "vision"];
 
-interface AgenticFlowVisualizerProps {
-  onInteract?: () => void;
-}
+export function AgenticFlowVisualizer() {
+  const [activeKey, setActiveKey] = useState<PipelineModeKey>("solvogrid");
+  const [tick, setTick] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
-export function AgenticFlowVisualizer({ onInteract }: AgenticFlowVisualizerProps) {
-  const [modeId, setModeId] = useState<PipelineModeId>("mcp");
-  const mode = PIPELINE_MODES.find((m) => m.id === modeId) ?? PIPELINE_MODES[0];
-
-  const [selectedNodeId, setSelectedNodeId] = useState<string>(mode.nodes[0].id);
-  const [packetTick, setPacketTick] = useState<number>(1042);
+  const mode = PIPELINE_MODES[activeKey];
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const timer = window.setInterval(() => {
-      setPacketTick((prev) => prev + 1);
-    }, 1800);
+      setTick((prev) => (prev + 1) % mode.logs.length);
+    }, 2600);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [activeKey, mode.logs.length, prefersReducedMotion]);
 
-  const selectedNode =
-    mode.nodes.find((n) => n.id === selectedNodeId) ?? mode.nodes[0];
+  const nodeMap = useMemo(() => {
+    return Object.fromEntries(mode.nodes.map((node) => [node.id, node]));
+  }, [mode.nodes]);
 
-  const nodeMap = new Map(mode.nodes.map((n) => [n.id, n]));
-  const accentHex = mode.accent === "emerald" ? "#10B981" : "#6366F1";
+  const isEmerald = mode.accent === "emerald";
+  const accentStroke = isEmerald ? "var(--accent-emerald)" : "var(--accent-indigo)";
+
+  const getModeIcon = (key: PipelineModeKey) => {
+    if (key === "solvogrid") return <Cpu className="h-3.5 w-3.5" aria-hidden="true" />;
+    if (key === "process") return <Database className="h-3.5 w-3.5" aria-hidden="true" />;
+    return <Eye className="h-3.5 w-3.5" aria-hidden="true" />;
+  };
 
   return (
-    <SpotlightCard accent={mode.accent} className="p-4 sm:p-5">
-      {/* Mode Switcher Tabs */}
-      <div className="flex flex-col gap-3 border-b border-white/[0.08] pb-4 xl:flex-row xl:items-center xl:justify-between">
-        <div className="flex items-center gap-2 whitespace-nowrap font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+    <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 shadow-cardLight dark:shadow-cardDark sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3.5">
+        <div className="flex items-center gap-2">
           <Activity
-            className="h-3.5 w-3.5 shrink-0"
-            style={{ color: accentHex }}
+            className={`h-4 w-4 ${
+              isEmerald ? "text-[var(--accent-emerald)]" : "text-[var(--accent-indigo)]"
+            }`}
+            aria-hidden="true"
           />
-          <span>LIVE TELEMETRY // PKT #{packetTick}</span>
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+            Interactive Architecture Flow
+          </span>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Pipeline visualizer modes"
-          className="flex flex-wrap gap-1 rounded-xl border border-white/[0.08] bg-[#09090B] p-1 sm:flex-nowrap"
-        >
-          {PIPELINE_MODES.map((m) => {
-            const isActive = m.id === mode.id;
-            return (
-              <button
-                key={m.id}
-                id={m.tabId}
-                role="tab"
-                type="button"
-                aria-selected={isActive}
-                onClick={() => {
-                  setModeId(m.id);
-                  setSelectedNodeId(m.nodes[0].id);
-                  onInteract?.();
-                }}
-                className={`relative whitespace-nowrap rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
-                  isActive ? "text-white" : "text-zinc-400 hover:text-zinc-200"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="pipelineModePill"
-                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    className={`absolute inset-0 rounded-lg border ${
-                      m.accent === "emerald"
-                        ? "border-emerald-500/40 bg-emerald-500/15"
-                        : "border-indigo-500/40 bg-indigo-500/15"
-                    }`}
-                  />
-                )}
-                <span className="relative z-10">{m.shortLabel}</span>
-              </button>
-            );
-          })}
-        </div>
+        <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--text-secondary)]">
+          {mode.repoRef}
+        </span>
       </div>
 
-      {/* Mode Subtitle & Telemetry Metrics */}
-      <div className="mt-3.5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-        <div>
-          <h3 className="text-sm font-semibold text-zinc-100">{mode.title}</h3>
-          <p className="mt-0.5 text-xs text-zinc-400">{mode.subtitle}</p>
-        </div>
+      <div
+        role="tablist"
+        aria-label="Architecture pipeline view"
+        className="mt-3.5 grid grid-cols-1 gap-1.5 sm:grid-cols-3"
+      >
+        {MODE_KEYS.map((key) => {
+          const item = PIPELINE_MODES[key];
+          const active = key === activeKey;
+          return (
+            <button
+              key={key}
+              id={`pipeline-mode-${key}`}
+              role="tab"
+              aria-selected={active}
+              type="button"
+              onClick={() => {
+                setActiveKey(key);
+                setTick(0);
+              }}
+              className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
+                active
+                  ? item.accent === "emerald"
+                    ? "border-emerald-600/40 bg-emerald-500/10 text-emerald-800 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-200"
+                    : "border-indigo-600/40 bg-indigo-500/10 text-indigo-800 dark:border-indigo-400/40 dark:bg-indigo-500/15 dark:text-indigo-200"
+                  : "border-[var(--border-hairline)] bg-[var(--bg-elevated)]/60 text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {getModeIcon(key)}
+              <span>{item.shortLabel}</span>
+            </button>
+          );
+        })}
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {[
-          { label: "P95 LATENCY", value: mode.telemetry.p95Latency },
-          { label: "THROUGHPUT", value: mode.telemetry.throughput },
-          { label: "QUALITY", value: mode.telemetry.reliability },
-          { label: "PROTOCOL", value: mode.telemetry.protocol },
-        ].map((metric) => (
-          <div
-            key={metric.label}
-            className="rounded-lg border border-white/[0.06] bg-[#09090B]/70 px-2.5 py-2"
-          >
-            <div className="font-mono text-[10px] tracking-wider text-zinc-500">
-              {metric.label}
-            </div>
-            <div className="mt-0.5 font-mono text-xs font-medium text-zinc-100">
-              {metric.value}
-            </div>
-          </div>
-        ))}
-      </div>
+      <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+        {mode.description}
+      </p>
 
-      {/* Interactive SVG DAG Canvas */}
-      <div className="mt-3.5 overflow-hidden rounded-xl border border-white/[0.07] bg-[#09090B] p-2">
+      <div className="mt-3.5 overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-recessed)]/55 p-2 sm:p-3">
         <svg
-          viewBox="0 0 640 310"
+          viewBox="0 0 540 240"
           className="h-auto w-full select-none"
           role="img"
-          aria-label={`${mode.title} interactive node graph`}
+          aria-label={`${mode.title} system topology diagram`}
         >
-          <defs>
-            <filter id="packetGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="2.5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          {/* Subtle layer guide rails */}
-          <line x1="15" y1="155" x2="625" y2="155" stroke="rgba(255,255,255,0.03)" strokeDasharray="4 4" />
-
-          {/* Edges + Animated Data Packets */}
-          {mode.edges.map((edge) => {
-            const fromNode = nodeMap.get(edge.from);
-            const toNode = nodeMap.get(edge.to);
+          {mode.edges.map((edge, idx) => {
+            const fromNode = nodeMap[edge.from];
+            const toNode = nodeMap[edge.to];
             if (!fromNode || !toNode) return null;
-
-            const pathD = buildCubicPath(fromNode, toNode);
-            const strokeColor =
-              edge.accent === "emerald" ? "#10B981" : "#6366F1";
-            const isConnectedToSelected =
-              edge.from === selectedNode.id || edge.to === selectedNode.id;
-            const midLabelX = (fromNode.x + toNode.x) / 2;
-            const midLabelY = (fromNode.y + toNode.y) / 2 - 10;
+            const x1 = fromNode.x + 42;
+            const y1 = fromNode.y;
+            const x2 = toNode.x - 42;
+            const y2 = toNode.y;
+            const midX = (x1 + x2) / 2;
+            const d = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
 
             return (
-              <g key={`${mode.id}-${edge.id}`}>
-                <motion.path
-                  d={pathD}
+              <g key={`${edge.from}-${edge.to}`}>
+                <path
+                  d={d}
                   fill="none"
-                  stroke={strokeColor}
-                  strokeOpacity={isConnectedToSelected ? 0.65 : 0.28}
-                  strokeWidth={isConnectedToSelected ? 2 : 1.4}
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.65, ease: "easeOut" }}
+                  stroke="var(--border-strong)"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 4"
                 />
-
-                <rect
-                  x={midLabelX - 24}
-                  y={midLabelY - 9}
-                  width={48}
-                  height={13}
-                  rx={4}
-                  fill="#09090B"
-                  fillOpacity={0.9}
-                />
-
-                <text
-                  x={midLabelX}
-                  y={midLabelY}
-                  textAnchor="middle"
-                  className="fill-zinc-400 font-mono text-[8.5px]"
-                >
-                  {edge.label}
-                </text>
-
-                <circle
-                  r="3.5"
-                  fill={strokeColor}
-                  filter="url(#packetGlow)"
-                >
-                  <animateMotion
-                    dur={`${edge.packetDurationSec}s`}
-                    repeatCount="indefinite"
-                    path={pathD}
+                {!prefersReducedMotion ? (
+                  <motion.circle
+                    r="3.2"
+                    fill={accentStroke}
+                    initial={{ offsetDistance: "0%" }}
+                    animate={{
+                      cx: [x1, midX, x2],
+                      cy: [y1, (y1 + y2) / 2, y2],
+                      opacity: [0.3, 1, 0.3],
+                    }}
+                    transition={{
+                      duration: 2.2,
+                      repeat: Number.POSITIVE_INFINITY,
+                      delay: idx * 0.25,
+                      ease: "easeInOut",
+                    }}
                   />
-                </circle>
+                ) : null}
               </g>
             );
           })}
 
-          {/* Interactive Nodes */}
           {mode.nodes.map((node) => {
-            const isSelected = node.id === selectedNode.id;
-            const nodeAccent =
-              node.accent === "emerald" ? "#10B981" : "#6366F1";
-
+            const isTarget = node.kind === "output";
             return (
-              <g
-                key={`${mode.id}-${node.id}`}
-                role="button"
-                tabIndex={0}
-                aria-label={`Inspect ${node.label} node`}
-                onClick={() => setSelectedNodeId(node.id)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setSelectedNodeId(node.id);
-                  }
-                }}
-                className="cursor-pointer outline-none"
-              >
+              <g key={node.id} transform={`translate(${node.x}, ${node.y})`}>
                 <rect
-                  x={node.x - 56}
-                  y={node.y - 28}
-                  width={112}
-                  height={56}
-                  rx={12}
-                  fill={isSelected ? "#181820" : "#121216"}
-                  stroke={isSelected ? nodeAccent : "rgba(255,255,255,0.12)"}
-                  strokeWidth={isSelected ? 1.8 : 1}
-                />
-                <circle
-                  cx={node.x - 42}
-                  cy={node.y - 12}
-                  r={3.2}
-                  fill={nodeAccent}
+                  x="-54"
+                  y="-24"
+                  width="108"
+                  height="48"
+                  rx="10"
+                  fill="var(--bg-surface)"
+                  stroke={isTarget ? accentStroke : "var(--border-strong)"}
+                  strokeWidth={isTarget ? "1.6" : "1.1"}
                 />
                 <text
-                  x={node.x - 33}
-                  y={node.y - 8}
-                  className="fill-zinc-400 font-mono text-[9px]"
-                >
-                  {node.latencyMs}ms
-                </text>
-                <text
-                  x={node.x}
-                  y={node.y + 6}
+                  x="0"
+                  y="-4"
                   textAnchor="middle"
-                  className="fill-zinc-100 font-sans text-[11px] font-semibold"
+                  fill="var(--text-primary)"
+                  fontSize="10.5"
+                  fontWeight="700"
+                  fontFamily="Inter, sans-serif"
                 >
                   {node.label}
                 </text>
                 <text
-                  x={node.x}
-                  y={node.y + 20}
+                  x="0"
+                  y="11"
                   textAnchor="middle"
-                  className="fill-zinc-400 font-mono text-[8.5px]"
+                  fill="var(--text-muted)"
+                  fontSize="8.8"
+                  fontFamily="JetBrains Mono, monospace"
                 >
                   {node.sublabel}
                 </text>
@@ -268,55 +182,40 @@ export function AgenticFlowVisualizer({ onInteract }: AgenticFlowVisualizerProps
         </svg>
       </div>
 
-      {/* Selected Node Telemetry Inspector */}
-      <div className="mt-3 rounded-xl border border-white/[0.08] bg-[#09090B]/90 p-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-2">
-          <div className="flex items-center gap-2">
-            <Cpu
-              className="h-3.5 w-3.5"
-              style={{
-                color: selectedNode.accent === "emerald" ? "#10B981" : "#6366F1",
-              }}
-            />
-            <span className="font-mono text-xs font-semibold text-zinc-100">
-              {selectedNode.label}
-            </span>
-            <span className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
-              {selectedNode.protocol}
-            </span>
+      <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {mode.facts.map((fact) => (
+          <div
+            key={fact.label}
+            className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/70 px-3 py-2"
+          >
+            <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+              {fact.label}
+            </p>
+            <p className="mt-0.5 font-mono text-xs font-semibold text-[var(--text-primary)]">
+              {fact.value}
+            </p>
           </div>
-          <span className="font-mono text-[10px] text-zinc-400">
-            Click any graph node to inspect transformation
+        ))}
+      </div>
+
+      <div className="mt-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-recessed)]/70 px-3 py-2.5">
+        <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-[var(--text-muted)]">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-secondary)]">
+            <Terminal className="h-3 w-3 text-[var(--accent-emerald)]" aria-hidden="true" />
+            Verified Execution Trace
+          </span>
+          <span>
+            Stage {(tick % mode.logs.length) + 1}/{mode.logs.length}
           </span>
         </div>
-
-        <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
-          <div className="space-y-0.5">
-            <div className="flex items-center gap-1 font-mono text-[10px] text-zinc-500">
-              <Layers className="h-3 w-3" /> INPUT
-            </div>
-            <p className="text-xs leading-snug text-zinc-300">
-              {selectedNode.inputSpec}
-            </p>
-          </div>
-          <div className="space-y-0.5">
-            <div className="flex items-center gap-1 font-mono text-[10px] text-indigo-400">
-              <Cpu className="h-3 w-3" /> TRANSFORM
-            </div>
-            <p className="text-xs leading-snug text-zinc-300">
-              {selectedNode.transformation}
-            </p>
-          </div>
-          <div className="space-y-0.5">
-            <div className="flex items-center gap-1 font-mono text-[10px] text-emerald-400">
-              <GitBranch className="h-3 w-3" /> OUTPUT
-            </div>
-            <p className="text-xs leading-snug text-zinc-300">
-              {selectedNode.outputSpec}
-            </p>
-          </div>
-        </div>
+        <p className="mt-1 flex items-start gap-1.5 font-mono text-[11px] leading-relaxed text-[var(--text-primary)]">
+          <ArrowRight
+            className="mt-0.5 h-3 w-3 shrink-0 text-[var(--accent-indigo)]"
+            aria-hidden="true"
+          />
+          <span className="break-words">{mode.logs[tick % mode.logs.length]}</span>
+        </p>
       </div>
-    </SpotlightCard>
+    </div>
   );
 }

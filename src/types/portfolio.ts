@@ -1,41 +1,23 @@
-export type PillarCategory =
-  | "all"
-  | "agentic-ai"
-  | "data-process"
-  | "vision-ml";
+export type ThemeMode = "light" | "dark";
 
-export type AccentTone = "indigo" | "emerald";
+export type PillarCategory = "all" | "agentic" | "data" | "vision";
 
-export type FilmGrade = "obsidian" | "blueprint" | "phosphor";
+export type PipelineModeKey = "solvogrid" | "process" | "vision";
 
-export type ExhibitId = "manim" | "pixelfx" | "librosa" | "physics";
+export type RepoCodeStatus = "verified" | "prototype" | "docs-only" | "scaffold";
 
-export type ExplorationMilestone =
-  | "hero-flow"
-  | "motion-lab"
-  | "pillars"
-  | "blueprint"
-  | "credentials"
-  | "console-contact";
-
-export interface TechnicalPillar {
-  id: Exclude<PillarCategory, "all">;
-  title: string;
-  tag: string;
-  accent: AccentTone;
-  headline: string;
-  description: string;
-  capabilities: string[];
-  toolchains: string[];
-  architecturalPatterns: string[];
-  proofPoints: {
-    label: string;
-    value: string;
-  }[];
-  spanClass?: string;
+export interface ExperienceEntry {
+  id: string;
+  role: string;
+  organization: string;
+  parentGroup?: string;
+  period: string;
+  location: string;
+  status: "Current Role" | "Internship & Training";
+  accent: "indigo" | "emerald";
+  summary: string;
+  focusAreas: string[];
 }
-
-export type PipelineModeId = "mcp" | "celonis" | "vision";
 
 export interface PipelineNode {
   id: string;
@@ -43,106 +25,110 @@ export interface PipelineNode {
   sublabel: string;
   x: number;
   y: number;
-  accent: AccentTone;
-  protocol: string;
-  latencyMs: number;
-  inputSpec: string;
-  transformation: string;
-  outputSpec: string;
+  kind: "input" | "agent" | "storage" | "output";
 }
 
 export interface PipelineEdge {
-  id: string;
   from: string;
   to: string;
-  label: string;
-  accent: AccentTone;
-  packetDurationSec: number;
 }
 
 export interface PipelineMode {
-  id: PipelineModeId;
-  tabId: string;
-  shortLabel: string;
+  key: PipelineModeKey;
   title: string;
-  subtitle: string;
-  accent: AccentTone;
-  telemetry: {
-    p95Latency: string;
-    throughput: string;
-    reliability: string;
-    protocol: string;
-  };
+  shortLabel: string;
+  accent: "indigo" | "emerald";
+  repoRef: string;
+  description: string;
+  facts: { label: string; value: string }[];
   nodes: PipelineNode[];
   edges: PipelineEdge[];
+  logs: string[];
 }
 
-export interface BlueprintNode {
+export interface SkillCluster {
   id: string;
-  label: string;
-  layer: string;
-  x: number;
-  y: number;
-  accent: AccentTone;
+  category: Exclude<PillarCategory, "all">;
+  title: string;
+  subtitle: string;
+  accent: "indigo" | "emerald";
+  colSpan: string;
+  badgeText: string;
+  summary: string;
+  skills: string[];
+  highlightedModules: string[];
 }
 
-export interface BlueprintEdge {
-  from: string;
-  to: string;
-  label: string;
+export interface ArchitectureBlock {
+  layer: string;
+  title: string;
+  detail: string;
 }
 
 export interface FlagshipProject {
   id: string;
-  indexLabel?: string;
+  domainTag: string;
   title: string;
-  subtitle: string;
-  category: Exclude<PillarCategory, "all">;
-  categoryLabel: string;
-  accent: AccentTone;
   repoName: string;
-  githubUrl: string;
+  repoUrl: string;
   liveUrl?: string;
-  paperUrl?: string;
+  category: Exclude<PillarCategory, "all">;
+  codeStatus: RepoCodeStatus;
+  accent: "indigo" | "emerald";
+  tagline: string;
   problemStatement: string;
-  summary: string;
-  architecturalDecisions: string[];
-  metrics: {
-    label: string;
-    value: string;
-  }[];
+  solutionSummary: string;
+  highlightFact: string;
   stack: string[];
-  asciiArchitecture: string;
-  blueprintNodes: BlueprintNode[];
-  blueprintEdges: BlueprintEdge[];
+  verifiedFiles: string[];
+  verifiedEndpoints?: string[];
+  architectureBlocks: ArchitectureBlock[];
+  asciiDiagram: string;
+  colSpan: string;
 }
 
-export interface BadgeItem {
-  title: string;
-  earned: string;
-  category: string;
-  deprecated?: boolean;
-}
-
-export interface CertificationEntry {
+export interface CloudCredential {
+  id: string;
   title: string;
   issuer: string;
-  category: "Process Mining & ETL" | "Cloud & GenAI" | "Databases & Analytics" | "Internships";
-  periodOrStatus: string;
-  highlight: string;
-  accent: AccentTone;
-  link?: string;
+  category: "Google Cloud & AI" | "Google Developer" | "Enterprise & Algorithms";
+  badge: string;
+  dateOrStatus: string;
+  accent: "indigo" | "emerald";
+  verifyUrl?: string;
+  highlights: string[];
+}
+
+export interface GoogleSkillBadgeItem {
+  id: string;
+  title: string;
+  track: string;
+  accent: "indigo" | "emerald";
+}
+
+export interface ProfilePortalStat {
+  id: string;
+  platform: string;
+  handle: string;
+  tierOrRank: string;
+  primaryMetricLabel: string;
+  primaryMetricValue: string;
+  secondaryMetric: string;
+  profileUrl: string;
+  accent: "indigo" | "emerald";
+  highlights: string[];
 }
 
 export interface RepoItem {
+  id: number;
   name: string;
+  htmlUrl: string;
   description: string;
-  language: string;
-  domain: Exclude<PillarCategory, "all"> | "systems";
+  language: string | null;
   topics: string[];
   stars: number;
-  forks: number;
   updatedAt: string;
-  url: string;
   homepageUrl?: string;
+  isFeatured?: boolean;
+  codeStatus: RepoCodeStatus;
 }

@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
@@ -15,9 +16,8 @@ export default {
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        hairline: "0 0 0 1px rgba(255, 255, 255, 0.08)",
-        indigoGlow: "0 0 32px -8px rgba(99, 102, 241, 0.35)",
-        emeraldGlow: "0 0 32px -8px rgba(16, 185, 129, 0.3)",
+        cardLight: "0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.08)",
+        cardDark: "0 0 0 1px rgba(255, 255, 255, 0.04), 0 12px 32px -12px rgba(0, 0, 0, 0.65)",
       },
     },
   },

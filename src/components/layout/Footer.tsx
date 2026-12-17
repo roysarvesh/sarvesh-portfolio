@@ -1,86 +1,119 @@
-import { ArrowUpRight, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Award, Check, Code2, Copy, Mail, Terminal } from "lucide-react";
 import { PROFILE } from "../../data/portfolioData";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
-import { SpotlightCard } from "./SpotlightCard";
 
 interface FooterProps {
   onCopyEmail: () => void;
+  emailCopied: boolean;
 }
 
-export function Footer({ onCopyEmail }: FooterProps) {
-  const externalProfiles = [
-    { label: "GitHub (@roysarvesh)", href: PROFILE.github, icon: GitHubIcon },
-    { label: "LinkedIn", href: PROFILE.linkedin, icon: LinkedInIcon },
-    { label: "Google Skills (Diamond)", href: PROFILE.skillsGoogle, icon: ArrowUpRight },
-    { label: "Google Developer Program", href: PROFILE.googleDev, icon: ArrowUpRight },
-    { label: "Codeforces (@roysarvesh)", href: PROFILE.codeforces, icon: ArrowUpRight },
-  ];
-
+export function Footer({ onCopyEmail, emailCopied }: FooterProps) {
   return (
-    <footer id="contact" className="border-t border-white/[0.08] py-16 sm:py-20">
+    <footer
+      id="contact"
+      className="border-t border-[var(--border-hairline)] bg-[var(--bg-recessed)]/55 py-14 transition-colors duration-200"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SpotlightCard accent="indigo" className="p-6 sm:p-10">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-            <div className="max-w-2xl space-y-3">
-              <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
-                CONTACT // DIRECT DISPATCH
-              </p>
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
-                Ready to engineer resilient agentic workflows &amp; data systems.
-              </h2>
-              <p className="text-sm leading-relaxed text-zinc-400 sm:text-base">
-                Open to full-time Software Engineering, Agentic AI, Data Engineering, and
-                Celonis Process Mining roles. Reach out directly via email or inspect my
-                verified profiles below.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-              <button
-                id="footer-copy-email"
-                type="button"
-                onClick={onCopyEmail}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#18181D] px-5 py-3 font-mono text-xs text-zinc-100 transition-colors hover:border-indigo-500/50 hover:bg-indigo-500/10"
-              >
-                <Copy className="h-4 w-4 text-indigo-400" />
-                <span>{PROFILE.email}</span>
-              </button>
-
-              <a
-                id="footer-mailto-btn"
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-indigo-400"
-              >
-                <Mail className="h-4 w-4" />
-                <span>Send Direct Email</span>
-              </a>
-            </div>
+        <div className="grid gap-8 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-cardLight dark:shadow-cardDark sm:p-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-emerald)]">
+              Connect &amp; Collaborate
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              Engineering Agentic AI, Data Pipelines &amp; Vision Systems
+            </h2>
+            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+              Currently serving as{" "}
+              <strong className="font-semibold text-[var(--text-primary)]">
+                {PROFILE.currentRole}
+              </strong>{" "}
+              at{" "}
+              <strong className="font-semibold text-[var(--text-primary)]">
+                {PROFILE.currentCompany} ({PROFILE.parentCompany})
+              </strong>{" "}
+              since {PROFILE.roleSince}. Open to technical discussions on MCP tool orchestration,
+              LangGraph agents, Celonis/Alteryx analytics, and OpenCV vision platforms.
+            </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-2.5 border-t border-white/[0.08] pt-6 sm:grid-cols-2 lg:grid-cols-3">
-            {externalProfiles.map((item) => {
-              const Icon = item.icon;
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#09090B]/60 px-4 py-2.5 text-xs text-zinc-300 transition-colors hover:border-white/[0.16] hover:text-white"
-                >
-                  <span className="font-mono">{item.label}</span>
-                  <Icon className="h-3.5 w-3.5 text-zinc-500 transition-colors group-hover:text-emerald-400" />
-                </a>
-              );
-            })}
-          </div>
-        </SpotlightCard>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-5 lg:justify-end">
+            <button
+              id="footer-copy-email"
+              type="button"
+              onClick={onCopyEmail}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-600/35 bg-emerald-500/10 px-4 py-2.5 font-mono text-xs font-semibold text-emerald-800 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-200 transition-colors hover:bg-emerald-500/20"
+            >
+              {emailCopied ? (
+                <Check className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Copy className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span>{emailCopied ? "Copied to clipboard" : PROFILE.email}</span>
+            </button>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-3 font-mono text-xs text-zinc-500 sm:flex-row sm:items-center">
-          <span>
-            {PROFILE.name} · {PROFILE.location}
-          </span>
-          <span>Built with React, TypeScript, Tailwind CSS &amp; Framer Motion</span>
+            <a
+              href={`mailto:${PROFILE.email}?subject=Engineering%20Connect%20-%20Sarvesh%20Kumar%20Roy`}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-600/35 bg-indigo-500/10 px-4 py-2.5 text-xs font-semibold text-indigo-800 dark:border-indigo-400/35 dark:bg-indigo-500/15 dark:text-indigo-200 transition-colors hover:bg-indigo-500/20"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>Send Email</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[var(--border-hairline)] pt-6 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
+              <Terminal className="h-3.5 w-3.5 text-[var(--accent-indigo)]" aria-hidden="true" />
+              {PROFILE.name}
+            </span>
+            <span>·</span>
+            <span>{PROFILE.location}</span>
+            <span>·</span>
+            <span className="font-mono text-[11px] text-[var(--accent-emerald)]">
+              ThirdEye AI (JBM Group) · Oct 2026–Present
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-secondary)]">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--text-primary)]"
+            >
+              <GitHubIcon className="h-3.5 w-3.5" />
+              GitHub
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--text-primary)]"
+            >
+              <LinkedInIcon className="h-3.5 w-3.5" />
+              LinkedIn
+            </a>
+            <a
+              href={PROFILE.googleSkillsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--text-primary)]"
+            >
+              <Award className="h-3.5 w-3.5" />
+              Google Skills
+            </a>
+            <a
+              href={PROFILE.codeforcesUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--text-primary)]"
+            >
+              <Code2 className="h-3.5 w-3.5" />
+              Codeforces
+            </a>
+          </div>
         </div>
       </div>
     </footer>

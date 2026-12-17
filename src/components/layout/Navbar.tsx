@@ -1,118 +1,100 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Command, Copy, Menu, Palette, Terminal, X } from "lucide-react";
+import { useState } from "react";
+import { Check, Command, Copy, Mail, Menu, Moon, Sun, Terminal, X } from "lucide-react";
 import { PROFILE } from "../../data/portfolioData";
-import type { FilmGrade } from "../../types/portfolio";
+import type { ThemeMode } from "../../types/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
 interface NavbarProps {
+  theme: ThemeMode;
+  onToggleTheme: () => void;
   onCopyEmail: () => void;
-  filmGrade: FilmGrade;
-  onCycleGrade: () => void;
-  onOpenConsole: () => void;
+  emailCopied: boolean;
+  onOpenCommandPalette: () => void;
 }
 
 const NAV_LINKS = [
-  { href: "#workbench", label: "Workbench" },
-  { href: "#pillars", label: "Stack" },
-  { href: "#projects", label: "Blueprints" },
-  { href: "#qualifications", label: "Credentials" },
-  { href: "#repositories", label: "Repos" },
-  { href: "#contact", label: "Contact" },
+  { href: "#experience", label: "Experience" },
+  { href: "#animation-lab", label: "Workbench" },
+  { href: "#capabilities", label: "Capabilities" },
+  { href: "#projects", label: "Projects" },
+  { href: "#credentials", label: "Credentials" },
+  { href: "#repositories", label: "Repositories" },
 ];
 
-function formatIndiaTime(): string {
-  try {
-    return new Intl.DateTimeFormat("en-IN", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    }).format(new Date());
-  } catch {
-    return "--:--";
-  }
-}
-
-const GRADE_LABEL: Record<FilmGrade, string> = {
-  obsidian: "01 · OBSIDIAN",
-  blueprint: "02 · BLUEPRINT",
-  phosphor: "03 · PHOSPHOR",
-};
-
 export function Navbar({
+  theme,
+  onToggleTheme,
   onCopyEmail,
-  filmGrade,
-  onCycleGrade,
-  onOpenConsole,
+  emailCopied,
+  onOpenCommandPalette,
 }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [istTime, setIstTime] = useState<string>(formatIndiaTime);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setIstTime(formatIndiaTime());
-    }, 30000);
-    return () => window.clearInterval(timer);
-  }, []);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="grade-header sticky top-0 z-40 border-b backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
-          <a
-            href="#top"
-            className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-100"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.1] bg-[#121216] text-indigo-400 transition-colors group-hover:border-indigo-500/40">
-              <Terminal className="h-4 w-4" />
-            </span>
-            <span className="font-mono text-xs tracking-wider text-zinc-200">
-              {PROFILE.monogram}
-            </span>
-          </a>
-
-          <span className="hidden rounded-md border border-white/[0.08] bg-[#121216] px-2 py-0.5 font-mono text-[10px] text-emerald-400 xl:inline-flex">
-            IST {istTime} · IN
-          </span>
-        </div>
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-5 lg:flex"
+    <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-nav)] backdrop-blur-xl transition-colors duration-200">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
+        <a
+          href="#top"
+          className="group flex min-w-0 items-center gap-2.5 rounded-lg py-0.5 text-sm font-semibold tracking-tight text-[var(--text-primary)]"
         >
-          {NAV_LINKS.map((link) => (
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-indigo-500/35 bg-indigo-500/10 font-mono text-xs font-semibold text-indigo-700 dark:border-indigo-400/35 dark:bg-indigo-500/15 dark:text-indigo-300 transition-colors group-hover:border-indigo-500/60">
+            <Terminal className="h-4 w-4" />
+          </span>
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate font-semibold text-[var(--text-primary)]">
+              Sarvesh Kumar Roy
+            </span>
+            <span className="truncate font-mono text-[10px] font-medium text-[var(--accent-indigo)]">
+              Junior AI/ML Engineer · ThirdEye AI
+            </span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary sections" className="hidden items-center gap-5 lg:flex">
+          {NAV_LINKS.map((item) => (
             <a
-              key={link.href}
-              href={link.href}
-              className="text-xs font-medium text-zinc-400 transition-colors hover:text-zinc-100"
+              key={item.href}
+              href={item.href}
+              className="text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
             >
-              {link.label}
+              {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
-            id="nav-grade-toggle"
+            id="theme-toggle"
             type="button"
-            onClick={onCycleGrade}
-            title="Switch visual film grade (Obsidian / Blueprint / Phosphor)"
-            className="hidden items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#121216] px-2.5 py-1.5 font-mono text-[11px] text-zinc-300 transition-colors hover:border-emerald-500/40 hover:text-white md:inline-flex"
+            onClick={onToggleTheme}
+            aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            aria-pressed={theme === "dark"}
+            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
           >
-            <Palette className="h-3.5 w-3.5 text-emerald-400" />
-            <span>{GRADE_LABEL[filmGrade]}</span>
+            {theme === "dark" ? (
+              <>
+                <Sun className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                <span className="hidden sm:inline font-mono text-[11px]">Light</span>
+              </>
+            ) : (
+              <>
+                <Moon className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
+                <span className="hidden sm:inline font-mono text-[11px]">Dark</span>
+              </>
+            )}
           </button>
 
           <button
-            id="open-command-palette"
+            id="command-palette-trigger"
             type="button"
-            onClick={onOpenConsole}
-            className="hidden items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#121216] px-2.5 py-1.5 font-mono text-[11px] text-zinc-300 transition-colors hover:border-indigo-500/40 hover:text-white sm:inline-flex"
+            onClick={onOpenCommandPalette}
+            aria-label="Open quick navigation console"
+            className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 font-mono text-[11px] text-[var(--text-secondary)] transition-colors hover:border-indigo-500/45 hover:text-[var(--text-primary)]"
           >
-            <Command className="h-3 w-3 text-indigo-400" />
+            <Command className="h-3.5 w-3.5 text-[var(--accent-indigo)]" aria-hidden="true" />
             <span>Console</span>
-            <kbd className="rounded bg-white/[0.08] px-1 text-[10px] text-zinc-400">
+            <kbd className="rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-1 text-[10px] text-[var(--text-muted)]">
               /
             </kbd>
           </button>
@@ -121,20 +103,36 @@ export function Navbar({
             id="nav-copy-email"
             type="button"
             onClick={onCopyEmail}
-            className="hidden items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#121216] px-2.5 py-1.5 font-mono text-[11px] text-zinc-200 transition-colors hover:border-indigo-500/40 hover:text-white sm:inline-flex"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-emerald-500/45 hover:text-[var(--text-primary)]"
+            title={`Copy ${PROFILE.email}`}
           >
-            <Copy className="h-3.5 w-3.5 text-indigo-400" />
-            <span>Copy Email</span>
+            {emailCopied ? (
+              <Check className="h-3.5 w-3.5 text-[var(--accent-emerald)]" aria-hidden="true" />
+            ) : (
+              <Copy className="h-3.5 w-3.5 text-[var(--accent-emerald)]" aria-hidden="true" />
+            )}
+            <span className="hidden md:inline">
+              {emailCopied ? "Copied!" : "Copy Email"}
+            </span>
           </button>
+
+          <a
+            href={`mailto:${PROFILE.email}`}
+            aria-label="Send direct email to Sarvesh Kumar Roy"
+            title={`Email ${PROFILE.email}`}
+            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+          >
+            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
 
           <a
             href={PROFILE.github}
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub profile"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-[#121216] text-zinc-400 transition-colors hover:border-white/20 hover:text-zinc-100"
+            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
           >
-            <GitHubIcon className="h-4 w-4" />
+            <GitHubIcon className="h-3.5 w-3.5" />
           </a>
 
           <a
@@ -142,82 +140,81 @@ export function Navbar({
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn profile"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-[#121216] text-zinc-400 transition-colors hover:border-white/20 hover:text-zinc-100"
+            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
           >
-            <LinkedInIcon className="h-4 w-4" />
+            <LinkedInIcon className="h-3.5 w-3.5" />
           </a>
 
           <button
-            id="mobile-menu-toggle"
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileOpen}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-[#121216] text-zinc-300 lg:hidden"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] lg:hidden"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.18 }}
-            className="overflow-hidden border-t border-white/[0.08] bg-[#09090B] lg:hidden"
-          >
-            <div className="flex flex-col gap-1 px-4 py-3">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm text-zinc-300 transition-colors hover:bg-white/5 hover:text-white"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onCycleGrade();
-                  }}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#121216] px-2.5 py-2 font-mono text-[11px] text-emerald-300"
-                >
-                  <Palette className="h-3.5 w-3.5" />
-                  <span>{GRADE_LABEL[filmGrade]}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenConsole();
-                  }}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#121216] px-2.5 py-2 font-mono text-[11px] text-indigo-300"
-                >
-                  <Command className="h-3.5 w-3.5" />
-                  <span>Console</span>
-                </button>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  onCopyEmail();
-                  setMobileOpen(false);
-                }}
-                className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg border border-white/[0.1] bg-[#121216] px-3 py-2 font-mono text-xs text-zinc-200"
+      {mobileMenuOpen ? (
+        <div
+          id="mobile-nav-drawer"
+          className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 lg:hidden"
+        >
+          <nav aria-label="Mobile sections" className="grid grid-cols-2 gap-2">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 py-2 text-xs font-medium text-[var(--text-primary)]"
               >
-                <Copy className="h-3.5 w-3.5 text-indigo-400" />
-                <span>{PROFILE.email}</span>
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-3">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)]"
+            >
+              <Mail className="h-3.5 w-3.5 text-[var(--accent-indigo)]" />
+              Email
+            </a>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)]"
+            >
+              <GitHubIcon className="h-3.5 w-3.5" />
+              GitHub
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)]"
+            >
+              <LinkedInIcon className="h-3.5 w-3.5" />
+              LinkedIn
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenCommandPalette();
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/35 bg-indigo-500/10 px-2.5 py-1.5 font-mono text-xs font-medium text-[var(--accent-indigo)]"
+            >
+              <Command className="h-3.5 w-3.5" />
+              Console
+            </button>
+          </div>
+        </div>
+      ) : null}
     </header>
   );
 }

@@ -1,11 +1,11 @@
-import type { CSSProperties, MouseEvent, ReactNode } from "react";
-import type { AccentTone } from "../../types/portfolio";
+import { useRef, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 
 interface SpotlightCardProps {
   children: ReactNode;
   className?: string;
-  accent?: AccentTone;
+  accent?: "indigo" | "emerald" | "neutral";
   onClick?: () => void;
+  asButton?: boolean;
   id?: string;
 }
 
@@ -14,32 +14,52 @@ export function SpotlightCard({
   className = "",
   accent = "indigo",
   onClick,
+  asButton = false,
   id,
 }: SpotlightCardProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    event.currentTarget.style.setProperty("--mouse-x", `${x}px`);
-    event.currentTarget.style.setProperty("--mouse-y", `${y}px`);
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+    el.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
   };
 
   const spotlightColor =
     accent === "emerald"
-      ? "rgba(16, 185, 129, 0.13)"
-      : "rgba(99, 102, 241, 0.13)";
+      ? "var(--spotlight-emerald)"
+      : accent === "neutral"
+        ? "var(--spotlight-neutral)"
+        : "var(--spotlight-indigo)";
 
-  const style = {
-    "--spotlight-color": spotlightColor,
-  } as CSSProperties;
+  const style: CSSProperties = {
+    ["--spotlight-color" as string]: spotlightColor,
+  };
 
   return (
     <div
       id={id}
+      ref={ref}
       onMouseMove={handleMouseMove}
       onClick={onClick}
+      role={asButton ? "button" : undefined}
+      tabIndex={asButton ? 0 : undefined}
+      onKeyDown={
+        asButton && onClick
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
       style={style}
-      className={`spotlight-card overflow-hidden rounded-2xl ${className}`}
+      className={`spotlight-card rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-cardLight dark:shadow-cardDark transition-colors duration-200 hover:border-[var(--border-strong)] ${
+        asButton ? "cursor-pointer text-left" : ""
+      } ${className}`}
     >
       <div className="relative z-10 h-full">{children}</div>
     </div>

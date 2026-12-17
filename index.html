@@ -1,26 +1,45 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sarvesh Kumar Roy — Junior AI/ML Engineer &amp; Data Systems Architect</title>
+    <meta
+      name="description"
+      content="Portfolio of Sarvesh Kumar Roy — Junior AI/ML Engineer at ThirdEye AI (A JBM Group Company) building Agentic AI workflows, MCP/LangGraph systems, Celonis &amp; Alteryx pipelines, and OpenCV computer vision platforms."
+    />
+    <meta name="color-scheme" content="light dark" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090B' stroke='%236366F1' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%23F4F4F5'%3ESK%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 11l5 5-5 5M16 21h7' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
     />
-    <title>Sarvesh Kumar Roy — Agentic AI, Data Engineering &amp; Process Mining Engineer</title>
-    <meta
-      name="description"
-      content="Interactive engineering portfolio of Sarvesh Kumar Roy: Agentic AI workflows (LangGraph, MCP), Celonis & Alteryx Process Mining, GCP/Firebase systems, and OpenCV Deep Learning pipelines."
-    />
+    <script>
+      (function () {
+        var key = "sarvesh-portfolio-theme";
+        try {
+          var saved = window.localStorage.getItem(key);
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = saved === "light" || saved === "dark" ? saved : prefersDark ? "dark" : "light";
+          var root = document.documentElement;
+          root.classList.toggle("dark", theme === "dark");
+          root.dataset.theme = theme;
+        } catch (_err) {
+          document.documentElement.classList.add("dark");
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#09090B] text-zinc-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+  <body class="bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-indigo-500/25 selection:text-indigo-700 dark:selection:text-indigo-200 transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

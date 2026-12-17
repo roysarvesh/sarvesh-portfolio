@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import { ExperienceSection } from "./components/bento/ExperienceSection";
 import { FlagshipProjectsGrid } from "./components/bento/FlagshipProjectsGrid";
 import { QualificationsVault } from "./components/bento/QualificationsVault";
 import { TechnicalPillarsBento } from "./components/bento/TechnicalPillarsBento";
@@ -7,182 +9,134 @@ import { CreativeAnimationLab } from "./components/interactive/CreativeAnimation
 import { HeroSection } from "./components/interactive/HeroSection";
 import { KineticMarquee } from "./components/interactive/KineticMarquee";
 import { LiveGitHubExplorer } from "./components/interactive/LiveGitHubExplorer";
-import { SystemBlueprintDrawer } from "./components/interactive/SystemBlueprintDrawer";
-import { ExplorationHud } from "./components/layout/ExplorationHud";
+import { ProjectArchitectureDrawer } from "./components/interactive/ProjectArchitectureDrawer";
 import { Footer } from "./components/layout/Footer";
 import { Navbar } from "./components/layout/Navbar";
 import { Toast } from "./components/layout/Toast";
 import { PROFILE } from "./data/portfolioData";
-import type {
-  ExhibitId,
-  ExplorationMilestone,
-  FilmGrade,
-  FlagshipProject,
-} from "./types/portfolio";
+import type { FlagshipProject, ThemeMode } from "./types/portfolio";
 
-const GRADE_ORDER: FilmGrade[] = ["obsidian", "blueprint", "phosphor"];
+const THEME_STORAGE_KEY = "sarvesh-portfolio-theme";
+
+function getInitialTheme(): ThemeMode {
+  if (typeof document !== "undefined") {
+    return document.documentElement.classList.contains("dark") ? "dark" : "light";
+  }
+  return "dark";
+}
 
 export function App() {
-  const [filmGrade, setFilmGrade] = useState<FilmGrade>("obsidian");
-  const [activeExhibit, setActiveExhibit] = useState<ExhibitId>("manim");
-  const [selectedProject, setSelectedProject] =
-    useState<FlagshipProject | null>(null);
-  const [paletteOpen, setPaletteOpen] = useState<boolean>(false);
-  const [milestones, setMilestones] = useState<ExplorationMilestone[]>(["hero-flow"]);
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [selectedProject, setSelectedProject] = useState<FlagshipProject | null>(null);
+  const [emailCopied, setEmailCopied] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const toastTimerRef = useRef<number | null>(null);
-
-  const recordMilestone = useCallback((m: ExplorationMilestone) => {
-    setMilestones((prev) => (prev.includes(m) ? prev : [...prev, m]));
-  }, []);
-
-  const showToast = useCallback((msg: string) => {
-    setToastMessage(msg);
-    if (toastTimerRef.current !== null) {
-      window.clearTimeout(toastTimerRef.current);
-    }
-    toastTimerRef.current = window.setTimeout(() => {
-      setToastMessage(null);
-    }, 3200);
-  }, []);
-
-  const handleCycleGrade = useCallback(() => {
-    setFilmGrade((prev) => {
-      const next = GRADE_ORDER[(GRADE_ORDER.indexOf(prev) + 1) % GRADE_ORDER.length];
-      showToast(`Film grade switched -> ${next.toUpperCase()}`);
-      return next;
-    });
-    recordMilestone("console-contact");
-  }, [recordMilestone, showToast]);
-
-  const handleCopyEmail = useCallback(async () => {
-    const email = PROFILE.email;
-    recordMilestone("console-contact");
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(email);
-      } else {
-        const textarea = document.createElement("textarea");
-        textarea.value = email;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textarea);
-      }
-      showToast(`Copied ${email} to clipboard`);
-    } catch {
-      showToast(`Email: ${email}`);
-    }
-  }, [recordMilestone, showToast]);
+  const [isCommandOpen, setIsCommandOpen] = useState(false);
 
   useEffect(() => {
-    const onGlobalKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const isInput =
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable);
+    const root = document.documentElement;
+    root.classList.toggle("dark", theme === "dark");
+    root.dataset.theme = theme;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage write restriction errors
+    }
+  }, [theme]);
+
+  const showToast = useCallback((message: string) => {
+    setToastMessage(message);
+    window.setTimeout(() => {
+      setToastMessage((prev) => (prev === message ? null : prev));
+    }, 2800);
+  }, []);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next: ThemeMode = prev === "dark" ? "light" : "dark";
+      showToast(next === "light" ? "Switched to Light Mode" : "Switched to Dark Mode");
+      return next;
+    });
+  }, [showToast]);
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(PROFILE.email);
+      } else {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = PROFILE.email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      }
+      setEmailCopied(true);
+      showToast(`Copied ${PROFILE.email} to clipboard`);
+      window.setTimeout(() => setEmailCopied(false), 2600);
+    } catch {
+      showToast(`Email: ${PROFILE.email}`);
+    }
+  }, [showToast]);
+
+  useEffect(() => {
+    const handleGlobalKeys = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      const isInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setPaletteOpen((prev) => !prev);
-        recordMilestone("console-contact");
-        return;
-      }
-
-      if (!isInput && e.key === "/" && !paletteOpen) {
+        setIsCommandOpen((prev) => !prev);
+      } else if (e.key === "/" && !isInput && !isCommandOpen) {
         e.preventDefault();
-        setPaletteOpen(true);
-        recordMilestone("console-contact");
+        setIsCommandOpen(true);
       }
     };
-    window.addEventListener("keydown", onGlobalKey);
-    return () => window.removeEventListener("keydown", onGlobalKey);
-  }, [paletteOpen, recordMilestone]);
+    window.addEventListener("keydown", handleGlobalKeys);
+    return () => window.removeEventListener("keydown", handleGlobalKeys);
+  }, [isCommandOpen]);
 
   return (
-    <div
-      data-grade={filmGrade}
-      className="grade-canvas min-h-screen text-zinc-100"
-    >
-      <Navbar
-        onCopyEmail={() => void handleCopyEmail()}
-        filmGrade={filmGrade}
-        onCycleGrade={handleCycleGrade}
-        onOpenConsole={() => {
-          setPaletteOpen(true);
-          recordMilestone("console-contact");
-        }}
-      />
-
-      <main>
-        <HeroSection
-          onCopyEmail={() => void handleCopyEmail()}
-          onFlowInteract={() => recordMilestone("hero-flow")}
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-200">
+        <Navbar
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+          onCopyEmail={handleCopyEmail}
+          emailCopied={emailCopied}
+          onOpenCommandPalette={() => setIsCommandOpen(true)}
         />
 
-        <KineticMarquee />
+        <main>
+          <HeroSection onCopyEmail={handleCopyEmail} emailCopied={emailCopied} />
+          <KineticMarquee />
+          <ExperienceSection />
+          <CreativeAnimationLab theme={theme} />
+          <TechnicalPillarsBento />
+          <FlagshipProjectsGrid onSelectProject={setSelectedProject} />
+          <QualificationsVault />
+          <LiveGitHubExplorer />
+        </main>
 
-        <CreativeAnimationLab
-          activeExhibit={activeExhibit}
-          onSelectExhibit={setActiveExhibit}
-          filmGrade={filmGrade}
-          onInteract={() => recordMilestone("motion-lab")}
+        <Footer onCopyEmail={handleCopyEmail} emailCopied={emailCopied} />
+
+        <ProjectArchitectureDrawer
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
         />
 
-        <TechnicalPillarsBento
-          onInteract={() => recordMilestone("pillars")}
+        <CommandPalette
+          isOpen={isCommandOpen}
+          onClose={() => setIsCommandOpen(false)}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+          onSelectProject={setSelectedProject}
+          onCopyEmail={handleCopyEmail}
+          emailCopied={emailCopied}
         />
 
-        <FlagshipProjectsGrid
-          onSelectProject={(project) => {
-            setSelectedProject(project);
-            recordMilestone("blueprint");
-          }}
-        />
-
-        <QualificationsVault
-          onInteract={() => recordMilestone("credentials")}
-        />
-
-        <LiveGitHubExplorer />
-      </main>
-
-      <Footer onCopyEmail={() => void handleCopyEmail()} />
-
-      <SystemBlueprintDrawer
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
-
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        filmGrade={filmGrade}
-        onSelectGrade={(grade) => {
-          setFilmGrade(grade);
-          showToast(`Film grade switched -> ${grade.toUpperCase()}`);
-          recordMilestone("console-contact");
-        }}
-        onSelectExhibit={(ex) => {
-          setActiveExhibit(ex);
-          recordMilestone("motion-lab");
-        }}
-        onSelectProject={(proj) => {
-          setSelectedProject(proj);
-          recordMilestone("blueprint");
-        }}
-        onCopyEmail={() => void handleCopyEmail()}
-      />
-
-      <ExplorationHud completed={milestones} />
-
-      <Toast message={toastMessage} onClose={() => setToastMessage(null)} />
-    </div>
+        <Toast message={toastMessage} />
+      </div>
+    </MotionConfig>
   );
 }
 
