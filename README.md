@@ -1,30 +1,30 @@
-# Sarvesh Kumar Roy — Engineering Portfolio
+# Sarvesh Kumar Roy — Portfolio
 
-Interactive dual-theme (Light Mode + Dark Mode) personal portfolio for **Sarvesh Kumar Roy**, **Junior AI/ML Engineer at ThirdEye AI (A JBM Group Company)** since **October 2026**, built with **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Lucide Icons**.
+Clean, dual-theme (Light Mode + Dark Mode) personal portfolio for **Sarvesh Kumar Roy**, **Junior AI/ML Engineer at ThirdEye AI (A JBM Group Company)** since **October 2026**.
 
-- **Live Portfolio:** `https://roysarvesh.github.io/sarvesh-portfolio/`
-- **GitHub:** [github.com/roysarvesh](https://github.com/roysarvesh)
-- **LinkedIn:** [linkedin.com/in/sarveshkumarroy](https://www.linkedin.com/in/sarveshkumarroy/)
-- **Google Skills:** [Cloud Skills Boost (Diamond League · 43 Badges)](https://www.skills.google/public_profiles/71184704-f99d-4cda-8cc3-6702b5f6c405)
-- **Google Developer:** [Developer Profile (Premium Tier · 38 Badges)](https://me.developers.google.com/u/sarveshkumarroy_lingayasviydap)
-- **Codeforces:** [@roysarvesh](https://codeforces.com/profile/roysarvesh)
-
-![Animated Profile Card](./public/animated-profile-card.svg)
+- **Live Site:** https://roysarvesh.github.io/sarvesh-portfolio/
+- **GitHub:** https://github.com/roysarvesh
+- **LinkedIn:** https://www.linkedin.com/in/sarveshkumarroy/
 
 ---
 
-## Core Architecture & Audit Highlights
+## Automated New-Repository Sync (`.github/skills/portfolio-repo-sync/SKILL.md`)
 
-1. **First-Class Light Mode & Dark Mode:**
-   - Instant zero-flash theme initialization in `index.html` respecting `prefers-color-scheme` and persisted under `localStorage` (`sarvesh-portfolio-theme`).
-   - Full semantic token palette in `src/index.css` covering surfaces, borders, text contrast (`>= 4.5:1`), inline code pills, interactive SVGs, and canvas visualizations.
-2. **Experience & Current Role Spotlight (`ExperienceSection.tsx`):**
-   - Highlights **Junior AI/ML Engineer at ThirdEye AI (A JBM Group Company)** (**October 2026 – Present**) alongside AICTE Alteryx SparkED, Celonis Process Mining, Infosys Springboard, 1M1B (OPPO India), and Slash Mark IT internships.
-3. **Code-Grounded Repository Descriptions (`portfolioData.ts`, `FlagshipProjectsGrid.tsx`, `ProjectArchitectureDrawer.tsx`):**
-   - Every architecture note, file list, and API route for `SolvoGrid`, `EstateMind AI`, `TransitSplit`, `Multi-Agent RL Trading Simulation`, `SentinelIQ`, and `FaceVerify` is grounded strictly in repository files and verified code.
-   - Public repository catalog indexes only open public repositories and honestly labels sparse scaffolds or docs-only repositories.
-4. **Interactive Architecture & Math Views (`AgenticFlowVisualizer.tsx`, `CreativeAnimationLab.tsx`, `CommandPalette.tsx`):**
-   - Animated SVG architecture topology diagrams, pure HTML5 Canvas math/physics workbench with `prefers-reduced-motion` support (`<MotionConfig reducedMotion="user">`), and `/` / `Ctrl+K` quick console.
+New public repositories under `roysarvesh` are automatically inspected and added to [`src/data/projects.generated.json`](./src/data/projects.generated.json) by [`.github/workflows/sync-portfolio-repos.yml`](./.github/workflows/sync-portfolio-repos.yml) following [`.github/skills/portfolio-repo-sync/SKILL.md`](./.github/skills/portfolio-repo-sync/SKILL.md).
+
+### How to Trigger Sync Immediately on New Repo Creation
+1. **Manual Trigger (`workflow_dispatch`):**
+   - Open **Actions -> Sync Portfolio Repositories -> Run workflow** in GitHub, or run:
+     ```bash
+     gh workflow run sync-portfolio-repos.yml -R roysarvesh/sarvesh-portfolio
+     ```
+2. **Webhook / Cross-Repo Trigger (`repository_dispatch`):**
+   - From any new repository's workflow or CLI, dispatch `new-repo-created`:
+     ```bash
+     gh api repos/roysarvesh/sarvesh-portfolio/dispatches \
+       -f event_type=new-repo-created
+     ```
+3. **Scheduled Sync:** Runs automatically every Monday at `07:00 UTC`.
 
 ---
 

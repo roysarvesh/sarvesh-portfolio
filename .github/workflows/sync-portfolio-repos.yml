@@ -1,0 +1,50 @@
+name: Sync Portfolio Repositories
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [new-repo-created, sync-portfolio]
+
+permissions:
+  contents: write
+
+jobs:
+  sync-repos:
+    name: Inspect New Public Repos & Update Portfolio Data
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync public repositories into src/data/projects.generated.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_OWNER: roysarvesh
+        run: node scripts/sync-portfolio-repos.mjs
+
+      - name: Validate lint and production build
+        run: npm run lint && npm run build
+
+      - name: Commit updated projects.generated.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet src/data/projects.generated.json; then
+            git add src/data/projects.generated.json
+            git commit -m "chore: sync newly added GitHub repositories"
+            git push
+          else
+            echo "No new repository updates detected."
+          fi

@@ -1,0 +1,847 @@
+{
+  "generatedAt": "2026-12-17T07:45:03.180Z",
+  "owner": "roysarvesh",
+  "projects": [
+    {
+      "id": "solvogrid",
+      "title": "SolvoGrid (formerly Third-Eye-AI)",
+      "repoName": "SolvoGrid",
+      "repoUrl": "https://github.com/roysarvesh/SolvoGrid",
+      "domainTag": "Agentic RAG",
+      "category": "agentic",
+      "codeStatus": "verified",
+      "featured": true,
+      "tagline": "Clean-architecture FastAPI RAG and human-in-the-loop approval backend (ChromaDB, bge embeddings, Ollama, SQLite pending queue) paired with a Node HTTP image-triage server.",
+      "language": "Python",
+      "stack": [
+        "FastAPI",
+        "ChromaDB",
+        "Ollama",
+        "SQLite"
+      ],
+      "verifiedFiles": [
+        "app/main.py",
+        "app/domain/",
+        "app/services/",
+        "app/infrastructure/",
+        "app/db/",
+        "app/api/routes/chat.py",
+        "app/api/routes/admin.py",
+        "server.js"
+      ],
+      "verifiedEndpoints": [
+        "POST /chat",
+        "POST /feedback",
+        "GET /admin/pending",
+        "POST /admin/pending/{id}/approve",
+        "POST /documents/upload",
+        "GET /health"
+      ],
+      "problemStatement": "Support assistants hallucinate when documentation is sparse; uncertain responses need explicit confidence gating and moderator sign-off before entering persistent memory.",
+      "solutionSummary": "Separates zero-dependency domain rules (`app/domain/`) from retrieval, reranking, and confidence scoring (`app/services/`), ChromaDB + Ollama adapters (`app/infrastructure/`), SQLAlchemy `pending_answers` moderation, and `server.js` image triage.",
+      "asciiDiagram": "[POST /chat] -> [Intent & Memory] -> [ChromaDB (bge) + Rerank]\n                                           |\n [Admin Approve] <- [SQLite pending_answers] <- [Ollama + Confidence Gate]",
+      "updatedAt": "2026-12-17T04:16:26Z"
+    },
+    {
+      "id": "transitsplit",
+      "title": "TransitSplit — Shared Ride & Splitwise Agent",
+      "repoName": "TransitSplit",
+      "repoUrl": "https://github.com/roysarvesh/TransitSplit",
+      "liveUrl": "https://transitsplit.onrender.com",
+      "domainTag": "Agentic Fintech",
+      "category": "agentic",
+      "codeStatus": "verified",
+      "featured": true,
+      "tagline": "Flask, Stripe authorization holds/webhooks, and Splitwise OAuth application exposing AI split parsing and settlement-planning API routes over SQLite.",
+      "language": "Python",
+      "stack": [
+        "Flask",
+        "Stripe",
+        "Splitwise OAuth",
+        "SQLite"
+      ],
+      "verifiedFiles": [
+        "app.py",
+        "templates/index.html",
+        "static/app.js",
+        "static/styles.css",
+        "tests/test_app.py",
+        "Procfile"
+      ],
+      "verifiedEndpoints": [
+        "POST /api/agents/parse-split",
+        "POST /api/agents/plan-settlement",
+        "POST /api/agents/nudge/<bookingid>",
+        "POST /webhooks/stripe",
+        "GET /api/splitwise/groups",
+        "GET /api/health"
+      ],
+      "problemStatement": "Group transit bookings require coordinating itemized payment holds, external expense syncing, and minimal-transfer settlement plans.",
+      "solutionSummary": "17-file Flask service (`app.py`, Gunicorn `Procfile`, `tests/test_app.py`) managing Stripe hold/capture webhooks, Splitwise OAuth sync, and `/api/agents/*` planning endpoints.",
+      "asciiDiagram": "[Group Booking] --> [/api/agents/parse-split] --> [Stripe Hold Share]\n                                                        |\n [Minimal Settlement] <-- [/api/agents/plan-settlement] <-- [Splitwise OAuth]",
+      "updatedAt": "2026-12-16T10:02:16Z"
+    },
+    {
+      "id": "sentineliq-ai-powered-customer-intelligence-engine",
+      "title": "SentinelIQ Customer Intelligence Engine",
+      "repoName": "SentinelIQ-AI-Powered-Customer-Intelligence-Engine",
+      "repoUrl": "https://github.com/roysarvesh/SentinelIQ-AI-Powered-Customer-Intelligence-Engine",
+      "domainTag": "SQL & NLP Analytics",
+      "category": "data",
+      "codeStatus": "verified",
+      "featured": true,
+      "tagline": "Six-page Streamlit intelligence suite combining normalized SQL views and SQLAlchemy queries with NLTK/VADER sentiment scoring and Plotly charts.",
+      "language": "Python",
+      "stack": [
+        "Streamlit",
+        "SQLAlchemy",
+        "NLTK / VADER",
+        "Plotly"
+      ],
+      "verifiedFiles": [
+        "app.py",
+        "config.py",
+        "sql/schema.sql",
+        "sql/views.sql",
+        "sql/queries.sql",
+        "src/sentiment.py",
+        "src/recommendation_engine.py",
+        "dashboard/"
+      ],
+      "problemStatement": "Product analysts need to correlate quantitative customer ratings and geography with recurring themes inside unstructured feedback.",
+      "solutionSummary": "41-file analytical application pairing `sql/{schema,views,queries}.sql` with `src/sentiment.py`, keyword extraction, recommendation scoring, and six Streamlit dashboard pages.",
+      "asciiDiagram": "[Raw Feedback] --> [src/preprocessing.py] --> [SQL Schema & Views]\n                                                        |\n [6 Plotly Pages] <-- [recommendation_engine] <-- [VADER + Keywords]",
+      "updatedAt": "2026-12-16T10:02:07Z"
+    },
+    {
+      "id": "faceverify--two-stage-face-recognition-geometric-verification",
+      "title": "FaceVerify Geometric Verification",
+      "repoName": "FaceVerify--Two-Stage-Face-Recognition-Geometric-Verification",
+      "repoUrl": "https://github.com/roysarvesh/FaceVerify--Two-Stage-Face-Recognition-Geometric-Verification",
+      "domainTag": "Computer Vision",
+      "category": "vision",
+      "codeStatus": "verified",
+      "featured": true,
+      "tagline": "Two-stage facial identity pipeline combining DeepFace biometric embeddings with MediaPipe/MTCNN landmark geometry and a learned verification gate.",
+      "language": "Python",
+      "stack": [
+        "OpenCV",
+        "DeepFace",
+        "MediaPipe",
+        "Streamlit"
+      ],
+      "verifiedFiles": [
+        "app.py",
+        "build_database.py",
+        "recognize.py",
+        "evaluate.py",
+        "train_classifier.py",
+        "src/embedding_engine.py",
+        "src/landmark_engine.py",
+        "src/learned_gate.py"
+      ],
+      "problemStatement": "Single-pass embedding similarity can misclassify lookalikes under lighting variance when facial geometry ratios are ignored.",
+      "solutionSummary": "29-file modular vision pipeline decoupling DeepFace embedding extraction from MediaPipe/MTCNN landmark geometry and a trained `learned_gate.py` verifier.",
+      "asciiDiagram": "[Input Frame / image_lab.py]\n    |-- Stage 1 --> [DeepFace embedding_engine.py] --.\n    '-- Stage 2 --> [MediaPipe landmark_engine.py] --> [learned_gate.py] -> [verifier.py]",
+      "updatedAt": "2026-12-16T10:01:35Z"
+    },
+    {
+      "id": "estatemind-ai-smart-real-estate-insight-platform",
+      "title": "EstateMind AI Real Estate Platform",
+      "repoName": "EstateMind-AI-Smart-Real-Estate-Insight-Platform",
+      "repoUrl": "https://github.com/roysarvesh/EstateMind-AI-Smart-Real-Estate-Insight-Platform",
+      "liveUrl": "https://estate-mind-ai-smart-real-estate-insight-platform-oqtyhlga4.vercel.app/",
+      "domainTag": "ML & Forecasting",
+      "category": "data",
+      "codeStatus": "verified",
+      "featured": true,
+      "tagline": "FastAPI, PostgreSQL, Alembic, scikit-learn 1.7.1, and Prophet forecasting backend paired with a six-page React 19 and Recharts 3 analytics dashboard.",
+      "language": "Python",
+      "stack": [
+        "FastAPI",
+        "PostgreSQL",
+        "Prophet",
+        "React 19"
+      ],
+      "verifiedFiles": [
+        "backend/app/main.py",
+        "backend/app/api/routes/prediction.py",
+        "backend/app/api/routes/forecasting.py",
+        "backend/app/ml/inference.py",
+        "backend/alembic/versions/0001_initial_schema.py",
+        "frontend/src/pages/MarketForecasting.js",
+        "frontend/src/components/ForecastChart.js"
+      ],
+      "verifiedEndpoints": [
+        "POST /predict_price",
+        "POST /forecast",
+        "GET /available_regions",
+        "GET /api/forecast/history",
+        "GET /stats",
+        "GET /properties"
+      ],
+      "problemStatement": "Property buyers and analysts need unified access to point-in-time valuation estimates, regional time-series trajectories, and persisted watchlists.",
+      "solutionSummary": "97-file monorepo pairing Pydantic-validated FastAPI routes, Alembic schema migrations, and scikit-learn + Prophet artifacts with React 19 and Recharts 3 pages.",
+      "asciiDiagram": "[React 19 + Recharts] <---> [FastAPI Routes]\n                              |-- /predict_price --> [scikit-learn 1.7.1]\n                              |-- /forecast      --> [Prophet Model]\n                              '-- /properties    --> [PostgreSQL / Alembic]",
+      "updatedAt": "2026-12-16T10:01:33Z"
+    },
+    {
+      "id": "a-multi-agent-trading-simulation-using-reinforcement-learning",
+      "title": "Multi-Agent RL Trading Simulation",
+      "repoName": "A-Multi-Agent-Trading-Simulation-using-Reinforcement-Learning",
+      "repoUrl": "https://github.com/roysarvesh/A-Multi-Agent-Trading-Simulation-using-Reinforcement-Learning",
+      "liveUrl": "https://a-multi-agent-trading-simulation-using-reinforcement-learning.streamlit.app/",
+      "domainTag": "Multi-Agent RL",
+      "category": "agentic",
+      "codeStatus": "verified",
+      "featured": true,
+      "tagline": "PyTorch, Gymnasium, Stable-Baselines3 PPO, and PettingZoo market simulation with LSTM forecasting, RiskEngine guardrails, and an 8-page Streamlit app.",
+      "language": "Python",
+      "stack": [
+        "PyTorch",
+        "PettingZoo",
+        "SB3 PPO",
+        "Streamlit"
+      ],
+      "verifiedFiles": [
+        "agents/ppo_agent.py",
+        "agents/agent_manager.py",
+        "environment/trading_environment.py",
+        "forecasting/lstm_model.py",
+        "risk/risk_engine.py",
+        "backtesting/backtester.py",
+        "dashboard/",
+        "tests/"
+      ],
+      "problemStatement": "Evaluating automated trading policies requires coupled multi-agent order interactions, drawdown limits, and reproducible out-of-sample backtesting.",
+      "solutionSummary": "63-file simulation suite separating PPO trainers, PettingZoo environments, LSTM return forecasting, RiskEngine limits, 8 test modules, and an 8-page Plotly dashboard.",
+      "asciiDiagram": "[yfinance / Features] --> [LSTM Forecaster] --> [PettingZoo / Gymnasium Env]\n                                                         |\n  [8-Page Dashboard] <-- [Backtester & DB] <-- [Risk Engine] <-- [SB3 PPO]",
+      "updatedAt": "2026-12-16T10:01:11Z"
+    },
+    {
+      "id": "klangfeld",
+      "title": "Klangfeld",
+      "repoName": "Klangfeld",
+      "repoUrl": "https://github.com/roysarvesh/Klangfeld",
+      "domainTag": "Python Project",
+      "category": "agentic",
+      "codeStatus": "verified",
+      "featured": false,
+      "tagline": "Linux voice dictation daemon & UI (Ubuntu 22.04+, Wayland & X11) — expanded port of Voxa with offline whisper.cpp, local LLM fallback, app-aware profiles, macros, and diagnostics.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        "electron/main.js",
+        "electron/preload.js",
+        "klangfeld/__init__.py",
+        "klangfeld/audio.py",
+        "klangfeld/cli.py",
+        "klangfeld/config.py",
+        "klangfeld/daemon.py",
+        "klangfeld/doctor.py"
+      ],
+      "updatedAt": "2026-12-17T07:30:30Z"
+    },
+    {
+      "id": "weather-data-analysis",
+      "title": "Weather Data Analysis",
+      "repoName": "Weather-Data-Analysis",
+      "repoUrl": "https://github.com/roysarvesh/Weather-Data-Analysis",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 16 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "weather_data_analysis.py"
+      ],
+      "updatedAt": "2026-12-16T10:02:20Z"
+    },
+    {
+      "id": "visionx-real-time-multi-object",
+      "title": "VisionX Real Time Multi Object",
+      "repoName": "VisionX-Real-Time-Multi-Object",
+      "repoUrl": "https://github.com/roysarvesh/VisionX-Real-Time-Multi-Object",
+      "domainTag": "Python Project",
+      "category": "vision",
+      "codeStatus": "verified",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 355 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "evaluate.py",
+        "evaluateyolobasemodel.py",
+        "explore_dataset.py",
+        "load_model.py",
+        "predict.py"
+      ],
+      "updatedAt": "2026-12-16T10:02:18Z"
+    },
+    {
+      "id": "task-scheduler",
+      "title": "Task Scheduler",
+      "repoName": "Task-Scheduler",
+      "repoUrl": "https://github.com/roysarvesh/Task-Scheduler",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "verified",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 25 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "cron.php",
+        "functions.php",
+        "index.php",
+        "test.php",
+        "unsubscribe.php"
+      ],
+      "updatedAt": "2026-12-16T10:02:11Z"
+    },
+    {
+      "id": "speech-to-image-live-conversion-using-deep-learning",
+      "title": "Speech to Image Live Conversion using Deep Learning",
+      "repoName": "Speech-to-Image-Live-Conversion-using-Deep-Learning",
+      "repoUrl": "https://github.com/roysarvesh/Speech-to-Image-Live-Conversion-using-Deep-Learning",
+      "domainTag": "Jupyter Notebook Project",
+      "category": "vision",
+      "codeStatus": "verified",
+      "featured": false,
+      "tagline": "The objective of this project is to develop a deep learning model that can convert spoken descriptions into corresponding images in real-time.",
+      "language": "Jupyter Notebook",
+      "stack": [
+        "Jupyter Notebook"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "final_project/functions.py",
+        "final_project/speech_to_image.py",
+        "scripts/Sentiment analysis.py",
+        "scripts/StableDiffusionModel.ipynb",
+        "scripts/Whisper Finetuned.ipynb"
+      ],
+      "updatedAt": "2026-12-16T10:02:09Z"
+    },
+    {
+      "id": "secure-data-hiding-in-images-using-steganography",
+      "title": "Secure Data Hiding in Images Using Steganography",
+      "repoName": "Secure-Data-Hiding-in-Images-Using-Steganography",
+      "repoUrl": "https://github.com/roysarvesh/Secure-Data-Hiding-in-Images-Using-Steganography",
+      "liveUrl": "https://secure-data-hiding-in-images-using-steganography-tx3fg4spwsbnx.streamlit.app/",
+      "domainTag": "Python Project",
+      "category": "vision",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 18 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "Steganography.py"
+      ],
+      "updatedAt": "2026-12-16T10:02:05Z"
+    },
+    {
+      "id": "sahara---ai-mental-wellness-ally",
+      "title": "Sahara — AI Mental Wellness Ally",
+      "repoName": "Sahara---AI-Mental-Wellness-Ally",
+      "repoUrl": "https://github.com/roysarvesh/Sahara---AI-Mental-Wellness-Ally",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 13 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py"
+      ],
+      "updatedAt": "2026-12-16T10:02:02Z"
+    },
+    {
+      "id": "student-result-analysis--using-powerbi",
+      "title": "STUDENT RESULT ANALYSIS — USING POWERBI",
+      "repoName": "STUDENT-RESULT-ANALYSIS--USING-POWERBI",
+      "repoUrl": "https://github.com/roysarvesh/STUDENT-RESULT-ANALYSIS--USING-POWERBI",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 16 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py"
+      ],
+      "updatedAt": "2026-12-16T10:02:00Z"
+    },
+    {
+      "id": "sms-spam-detection-system-using-nlp",
+      "title": "SMS Spam Detection System Using NLP",
+      "repoName": "SMS-Spam-Detection-System-Using-NLP",
+      "repoUrl": "https://github.com/roysarvesh/SMS-Spam-Detection-System-Using-NLP",
+      "liveUrl": "https://sms-spam-detection-system-using-nlp-coeqr876ch29xske2lumfg.streamlit.app/",
+      "domainTag": "Jupyter Notebook Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Jupyter Notebook repository inspected from 22 files.",
+      "language": "Jupyter Notebook",
+      "stack": [
+        "Jupyter Notebook"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "app.py",
+        "sms-spam.ipynb"
+      ],
+      "updatedAt": "2026-12-16T10:01:58Z"
+    },
+    {
+      "id": "s-p-500-stock-performance-analytics-dashboard-using-power-bi",
+      "title": "S P 500 Stock Performance Analytics Dashboard using Power BI",
+      "repoName": "S-P-500-Stock-Performance-Analytics-Dashboard-using-Power-BI",
+      "repoUrl": "https://github.com/roysarvesh/S-P-500-Stock-Performance-Analytics-Dashboard-using-Power-BI",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "This project provides an interactive analysis of historical stock data for all companies currently in the S&P 500 index. Using a dataset of over 600,000 rows, the dashboard allows users to deep-dive into individual stock trends, compare sector-wide performance, and analyze trading volumes from 2013 to 2018.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:56Z"
+    },
+    {
+      "id": "monthly-rainfall-analysis",
+      "title": "Monthly Rainfall Analysis",
+      "repoName": "Monthly-Rainfall-Analysis",
+      "repoUrl": "https://github.com/roysarvesh/Monthly-Rainfall-Analysis",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 16 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "IP PROJECT.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:53Z"
+    },
+    {
+      "id": "intelliallergen",
+      "title": "IntelliAllergen",
+      "repoName": "IntelliAllergen",
+      "repoUrl": "https://github.com/roysarvesh/IntelliAllergen",
+      "liveUrl": "https://intelliallergen-dersed6g6a64x9vy8x82et.streamlit.app/",
+      "domainTag": "Jupyter Notebook Project",
+      "category": "data",
+      "codeStatus": "verified",
+      "featured": false,
+      "tagline": "Public Jupyter Notebook repository inspected from 35 files.",
+      "language": "Jupyter Notebook",
+      "stack": [
+        "Jupyter Notebook"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "Scripts/AI_IntelliAllergen_Data_Preprocessing.ipynb",
+        "Scripts/AI_IntelliAllergen_EDA.ipynb",
+        "Scripts/AI_IntelliAllergen_Model_Testing.ipynb",
+        "Scripts/AI_IntelliAllergen_Modeltraining.ipynb",
+        "Scripts/AI_IntelliAllergen_Streamlit_Flask_App.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:51Z"
+    },
+    {
+      "id": "icc-tournament-analysis",
+      "title": "ICC Tournament Analysis",
+      "repoName": "ICC-Tournament-Analysis",
+      "repoUrl": "https://github.com/roysarvesh/ICC-Tournament-Analysis",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 19 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "ICC FINAL.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:49Z"
+    },
+    {
+      "id": "health-wellness-marketplace",
+      "title": "Health Wellness Marketplace",
+      "repoName": "Health-Wellness-Marketplace",
+      "repoUrl": "https://github.com/roysarvesh/Health-Wellness-Marketplace",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 13 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:46Z"
+    },
+    {
+      "id": "gender-and-age-prediction",
+      "title": "Gender And Age Prediction",
+      "repoName": "Gender-And-Age-Prediction",
+      "repoUrl": "https://github.com/roysarvesh/Gender-And-Age-Prediction",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 28 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "app.py",
+        "detect.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:44Z"
+    },
+    {
+      "id": "football-analysis",
+      "title": "Football Analysis",
+      "repoName": "Football-Analysis",
+      "repoUrl": "https://github.com/roysarvesh/Football-Analysis",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 19 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "finalproject.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:42Z"
+    },
+    {
+      "id": "financial-data-analysisusing-powerbi",
+      "title": "Financial Data AnalysisUsing PowerBI",
+      "repoName": "Financial-Data-AnalysisUsing-PowerBI",
+      "repoUrl": "https://github.com/roysarvesh/Financial-Data-AnalysisUsing-PowerBI",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 16 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:40Z"
+    },
+    {
+      "id": "ecc-secured-challenge-response-protocol-for-keyless-vehicle-access-",
+      "title": "ECC SECURED CHALLENGE RESPONSE PROTOCOL FOR KEYLESS VEHICLE ACCESS",
+      "repoName": "ECC-SECURED-CHALLENGE-RESPONSE-PROTOCOL-FOR-KEYLESS-VEHICLE-ACCESS-",
+      "repoUrl": "https://github.com/roysarvesh/ECC-SECURED-CHALLENGE-RESPONSE-PROTOCOL-FOR-KEYLESS-VEHICLE-ACCESS-",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 13 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:31Z"
+    },
+    {
+      "id": "driver-drowsiness-detection-system",
+      "title": "Driver Drowsiness Detection System",
+      "repoName": "Driver-Drowsiness-Detection-System",
+      "repoUrl": "https://github.com/roysarvesh/Driver-Drowsiness-Detection-System",
+      "domainTag": "Python Project",
+      "category": "vision",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 18 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "de.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:29Z"
+    },
+    {
+      "id": "customer-segmentation-using-k-means-clustering",
+      "title": "Customer Segmentation Using K Means Clustering",
+      "repoName": "Customer-Segmentation-Using-K-Means-Clustering",
+      "repoUrl": "https://github.com/roysarvesh/Customer-Segmentation-Using-K-Means-Clustering",
+      "domainTag": "Jupyter Notebook Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Jupyter Notebook repository inspected from 17 files.",
+      "language": "Jupyter Notebook",
+      "stack": [
+        "Jupyter Notebook"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "CODE.ipynb",
+        "OP_CS.ipynb"
+      ],
+      "updatedAt": "2026-12-16T10:01:27Z"
+    },
+    {
+      "id": "complete-opencv-with-projects",
+      "title": "Complete OpenCV with Projects",
+      "repoName": "Complete-OpenCV-with-Projects",
+      "repoUrl": "https://github.com/roysarvesh/Complete-OpenCV-with-Projects",
+      "domainTag": "Python Project",
+      "category": "vision",
+      "codeStatus": "verified",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 231 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "opencv_project/In Depth/2dconvultion.py",
+        "opencv_project/In Depth/2dhistogram.py",
+        "opencv_project/In Depth/Imageread.py",
+        "opencv_project/In Depth/Morphologicaltransformation.py",
+        "opencv_project/In Depth/Perspectivetransformation.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:25Z"
+    },
+    {
+      "id": "churniq-customer-retention-analytics-platform",
+      "title": "ChurnIQ Customer Retention Analytics Platform",
+      "repoName": "ChurnIQ-Customer-Retention-Analytics-Platform",
+      "repoUrl": "https://github.com/roysarvesh/ChurnIQ-Customer-Retention-Analytics-Platform",
+      "liveUrl": "https://churniq-customer-retention-analytics-platform-y3qjgs4woqe9rrvc.streamlit.app/",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "verified",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 35 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "app.py",
+        "dashboard/__init__.py",
+        "dashboard/business_insights.py",
+        "dashboard/churn_analysis.py",
+        "dashboard/customer_analysis.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:23Z"
+    },
+    {
+      "id": "audioinsight",
+      "title": "AudioInsight",
+      "repoName": "AudioInsight",
+      "repoUrl": "https://github.com/roysarvesh/AudioInsight",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 15 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "Audio_Insight.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:20Z"
+    },
+    {
+      "id": "agentic-ai-for-sellers",
+      "title": "Agentic Ai for sellers",
+      "repoName": "Agentic-Ai-for-sellers",
+      "repoUrl": "https://github.com/roysarvesh/Agentic-Ai-for-sellers",
+      "domainTag": "Python Project",
+      "category": "agentic",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 12 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:18Z"
+    },
+    {
+      "id": "advanced-weather-app",
+      "title": "Advanced Weather App",
+      "repoName": "Advanced-Weather-App",
+      "repoUrl": "https://github.com/roysarvesh/Advanced-Weather-App",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 16 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:16Z"
+    },
+    {
+      "id": "ai-driven-biodiversity-monitoring-and-species-classification-system-",
+      "title": "AI Driven Biodiversity Monitoring and Species Classification System",
+      "repoName": "AI-Driven-Biodiversity-Monitoring-and-Species-Classification-System-",
+      "repoUrl": "https://github.com/roysarvesh/AI-Driven-Biodiversity-Monitoring-and-Species-Classification-System-",
+      "liveUrl": "https://ai-driven-biodiversity-monitoring-2wvhjjdxf8h2geoy3sxqfr.streamlit.app/",
+      "domainTag": "Python Project",
+      "category": "vision",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Public Python repository inspected from 20 files.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "app.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:13Z"
+    },
+    {
+      "id": "1m1b-job-simulation-in-colloboration-with-ibm-skillsbuild",
+      "title": "1M1B Job Simulation In colloboration with IBM SkillsBuild",
+      "repoName": "1M1B-Job-Simulation-In-colloboration-with-IBM-SkillsBuild",
+      "repoUrl": "https://github.com/roysarvesh/1M1B-Job-Simulation-In-colloboration-with-IBM-SkillsBuild",
+      "domainTag": "Python Project",
+      "category": "data",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "This repository contains the code, documentation, and resources for the Job Simulation program in collaboration with IBM SkillsBuild. The simulation focuses on addressing plastic waste management in urban areas through data science, AI development, and community advocacy. ",
+      "language": "Python",
+      "stack": [
+        "Python",
+        "ai",
+        "chatbot",
+        "data-analysis"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py",
+        "Wastage analysis.py"
+      ],
+      "updatedAt": "2026-12-16T10:01:05Z"
+    }
+  ]
+}

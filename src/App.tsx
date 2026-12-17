@@ -1,20 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
+import { CapabilitiesSection } from "./components/bento/CapabilitiesSection";
 import { ExperienceSection } from "./components/bento/ExperienceSection";
-import { FlagshipProjectsGrid } from "./components/bento/FlagshipProjectsGrid";
-import { QualificationsVault } from "./components/bento/QualificationsVault";
-import { TechnicalPillarsBento } from "./components/bento/TechnicalPillarsBento";
+import { ProjectsSection } from "./components/bento/ProjectsSection";
 import { CommandPalette } from "./components/interactive/CommandPalette";
-import { CreativeAnimationLab } from "./components/interactive/CreativeAnimationLab";
 import { HeroSection } from "./components/interactive/HeroSection";
-import { KineticMarquee } from "./components/interactive/KineticMarquee";
-import { LiveGitHubExplorer } from "./components/interactive/LiveGitHubExplorer";
 import { ProjectArchitectureDrawer } from "./components/interactive/ProjectArchitectureDrawer";
 import { Footer } from "./components/layout/Footer";
 import { Navbar } from "./components/layout/Navbar";
 import { Toast } from "./components/layout/Toast";
 import { PROFILE } from "./data/portfolioData";
-import type { FlagshipProject, ThemeMode } from "./types/portfolio";
+import type { GeneratedProject, ThemeMode } from "./types/portfolio";
 
 const THEME_STORAGE_KEY = "sarvesh-portfolio-theme";
 
@@ -27,7 +23,7 @@ function getInitialTheme(): ThemeMode {
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
-  const [selectedProject, setSelectedProject] = useState<FlagshipProject | null>(null);
+  const [selectedProject, setSelectedProject] = useState<GeneratedProject | null>(null);
   const [emailCopied, setEmailCopied] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
@@ -39,7 +35,7 @@ export function App() {
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
-      // Ignore storage write restriction errors
+      // Ignore storage restriction errors
     }
   }, [theme]);
 
@@ -101,20 +97,14 @@ export function App() {
         <Navbar
           theme={theme}
           onToggleTheme={handleToggleTheme}
-          onCopyEmail={handleCopyEmail}
-          emailCopied={emailCopied}
           onOpenCommandPalette={() => setIsCommandOpen(true)}
         />
 
         <main>
           <HeroSection onCopyEmail={handleCopyEmail} emailCopied={emailCopied} />
-          <KineticMarquee />
+          <CapabilitiesSection />
+          <ProjectsSection onSelectProject={setSelectedProject} />
           <ExperienceSection />
-          <CreativeAnimationLab theme={theme} />
-          <TechnicalPillarsBento />
-          <FlagshipProjectsGrid onSelectProject={setSelectedProject} />
-          <QualificationsVault />
-          <LiveGitHubExplorer />
         </main>
 
         <Footer onCopyEmail={handleCopyEmail} emailCopied={emailCopied} />
