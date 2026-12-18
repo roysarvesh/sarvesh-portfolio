@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "../../data/portfolioData";
 import type { GeneratedProject } from "../../types/portfolio";
@@ -18,52 +16,25 @@ const CARD_GRADIENTS = [
 ];
 
 export function DraggableWorkCarousel({ onSelectProject }: DraggableWorkCarouselProps) {
-  const prefersReducedMotion = useReducedMotion();
   const featured = PROJECTS.filter((p) => p.featured);
-  const total = featured.length;
-
-  const [startIndex, setStartIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  useEffect(() => {
-    if (prefersReducedMotion || isPaused || total <= 3) return;
-    const timer = window.setInterval(() => {
-      setStartIndex((prev) => (prev + 1) % total);
-    }, 3200);
-    return () => window.clearInterval(timer);
-  }, [prefersReducedMotion, isPaused, total]);
-
-  const visibleCount = Math.min(3, total);
-  const visibleCards = Array.from({ length: visibleCount }, (_, offset) => {
-    const idx = (startIndex + offset) % total;
-    return { project: featured[idx], originalIdx: idx };
-  });
+  const looped = [...featured, ...featured];
 
   return (
     <section
       id="work"
       aria-label="Featured work showcase"
       className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="grid grid-cols-1 gap-6 py-2 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {visibleCards.map(({ project, originalIdx }) => (
-            <motion.div
-              key={project.id}
-              layout
-              initial={prefersReducedMotion ? false : { opacity: 0, x: 24, scale: 0.98 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, x: -24, scale: 0.98 }}
-              whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-              transition={{
-                layout: { type: "spring", stiffness: 260, damping: 28 },
-                opacity: { duration: 0.28 },
-                x: { type: "spring", stiffness: 260, damping: 28 },
-              }}
-              className={`flex h-full flex-col justify-between rounded-2xl border bg-gradient-to-br bg-[var(--bg-surface)] p-6 shadow-cardLight dark:shadow-cardDark sm:p-7 ${
-                CARD_GRADIENTS[originalIdx % CARD_GRADIENTS.length]
+      <div
+        className="work-marquee-wrap overflow-hidden py-3"
+        style={{ containerType: "inline-size" }}
+      >
+        <div className="animate-work-marquee flex w-max gap-6 pr-6">
+          {looped.map((project, idx) => (
+            <div
+              key={`${project.id}-${idx}`}
+              className={`flex w-[100cqw] shrink-0 flex-col justify-between rounded-2xl border bg-gradient-to-br bg-[var(--bg-surface)] p-6 shadow-cardLight transition-transform duration-200 hover:-translate-y-1 dark:shadow-cardDark sm:w-[calc((100cqw-24px)/2)] sm:p-7 lg:w-[calc((100cqw-48px)/3)] ${
+                CARD_GRADIENTS[idx % CARD_GRADIENTS.length]
               }`}
             >
               <div>
@@ -99,9 +70,9 @@ export function DraggableWorkCarousel({ onSelectProject }: DraggableWorkCarousel
                   </span>
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
-        </AnimatePresence>
+        </div>
       </div>
     </section>
   );

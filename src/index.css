@@ -93,6 +93,24 @@
   opacity: 1;
 }
 
+@keyframes work-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-work-marquee {
+  animation: work-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.work-marquee-wrap:hover .animate-work-marquee {
+  animation-play-state: paused;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
