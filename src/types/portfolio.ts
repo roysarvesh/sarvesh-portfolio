@@ -25,28 +25,29 @@ export interface GeneratedProject {
   updatedAt: string;
 }
 
-export interface CapabilityGroup {
+export interface OrganizationCell {
   id: string;
-  title: string;
-  summary: string;
+  name: string;
+  roleOrContext: string;
   accent: "indigo" | "emerald";
-  items: { name: string; context: string }[];
 }
 
-export interface ExperienceItem {
-  id: string;
-  role: string;
-  organization: string;
-  period: string;
-  location: string;
-  isCurrent?: boolean;
-  summary: string;
-}
-
-export interface CredentialItem {
+export interface CapabilityCard {
   id: string;
   title: string;
-  issuer: string;
-  detail: string;
-  url?: string;
+  subtitle: string;
+  accent: "indigo" | "emerald";
+  previewLabel: string;
+  hoverPills: string[];
+}
+
+export interface MilestoneRow {
+  id: string;
+  year: string;
+  title: string;
+  organization: string;
+  summary: string;
+  pills: string[];
+  verifyUrl?: string;
+  verifyLabel?: string;
 }

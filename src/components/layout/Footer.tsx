@@ -1,81 +1,88 @@
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy } from "lucide-react";
 import { PROFILE } from "../../data/portfolioData";
-import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
 interface FooterProps {
   onCopyEmail: () => void;
   emailCopied: boolean;
+  onOpenContactModal: () => void;
 }
 
-export function Footer({ onCopyEmail, emailCopied }: FooterProps) {
+export function Footer({ onCopyEmail, emailCopied, onOpenContactModal }: FooterProps) {
+  const [hovered, setHovered] = useState(false);
+
   return (
     <footer
       id="contact"
-      className="border-t border-[var(--border-hairline)] bg-[var(--bg-recessed)]/45 py-14 md:py-20 transition-colors duration-200"
+      className="relative overflow-hidden border-t border-white/10 bg-[#111217] py-20 text-white sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:flex-row lg:items-center">
-          <div className="max-w-[65ch]">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-emerald)]">
-              Contact
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-              Direct Engineering Inquiries
-            </h2>
-            <p className="mt-2 text-base leading-[1.65] text-[var(--text-secondary)]">
-              Reach out for collaboration on Agentic AI, data pipelines, or computer vision
-              systems.
-            </p>
-          </div>
+      {/* Faint Oversized Background Monogram */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center select-none font-serif text-[14rem] italic leading-none text-white/[0.03] sm:text-[22rem]"
+      >
+        {PROFILE.monogram}
+      </div>
 
-          <div className="flex flex-wrap gap-3">
-            <button
-              id="footer-copy-email"
-              type="button"
-              onClick={onCopyEmail}
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-600/35 bg-emerald-500/10 px-4 py-3 font-mono text-xs font-semibold text-emerald-800 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-200 transition-colors hover:bg-emerald-500/20"
-            >
-              {emailCopied ? (
-                <Check className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Copy className="h-4 w-4" aria-hidden="true" />
-              )}
-              <span>{emailCopied ? "Copied!" : PROFILE.email}</span>
-            </button>
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-5 text-center sm:px-8">
+        <button
+          type="button"
+          onClick={onOpenContactModal}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          className="group relative flex flex-col items-center text-center focus:outline-none"
+        >
+          <span className="text-5xl font-light tracking-[-0.03em] text-white sm:text-7xl lg:text-[5.5rem] lg:leading-[1.02]">
+            Let&apos;s build
+          </span>
+          <span className="font-serif text-5xl italic font-normal text-white sm:text-7xl lg:text-[5.5rem] lg:leading-[1.02]">
+            something.
+          </span>
 
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-indigo-600/35 bg-indigo-500/10 px-4 py-3 text-sm font-semibold text-indigo-800 dark:border-indigo-400/35 dark:bg-indigo-500/15 dark:text-indigo-200 transition-colors hover:bg-indigo-500/20"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>Send Email</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
+          <span
+            className={`mt-5 rounded-full border border-white/25 bg-white px-5 py-1.5 font-mono text-[11px] font-bold tracking-[0.16em] text-[#111217] transition-all duration-200 ${
+              hovered ? "scale-105 opacity-100" : "opacity-90"
+            }`}
+          >
+            MESSAGE ME →
+          </span>
+        </button>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 text-sm text-[var(--text-muted)] sm:flex-row sm:items-center">
-          <span>{PROFILE.name}</span>
-          <div className="flex flex-wrap items-center gap-5">
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              <span>GitHub</span>
-            </a>
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
-            >
-              <LinkedInIcon className="h-4 w-4" />
-              <span>LinkedIn</span>
-            </a>
-          </div>
+        {/* Bottom Outlined Pill Row */}
+        <div className="mt-14 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full border border-white/20 px-5 py-2 font-mono text-xs font-semibold tracking-[0.14em] text-zinc-200 transition-colors hover:bg-white hover:text-[#111217]"
+          >
+            GITHUB
+          </a>
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full border border-white/20 px-5 py-2 font-mono text-xs font-semibold tracking-[0.14em] text-zinc-200 transition-colors hover:bg-white hover:text-[#111217]"
+          >
+            LINKEDIN
+          </a>
+          <a
+            href={PROFILE.googleSkillsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full border border-white/20 px-5 py-2 font-mono text-xs font-semibold tracking-[0.14em] text-zinc-200 transition-colors hover:bg-white hover:text-[#111217]"
+          >
+            GOOGLE SKILLS
+          </a>
+          <button
+            id="footer-copy-email"
+            type="button"
+            onClick={onCopyEmail}
+            className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-5 py-2 font-mono text-xs font-semibold tracking-[0.08em] text-emerald-300 transition-colors hover:bg-emerald-500/20"
+          >
+            {emailCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+            <span>{emailCopied ? "COPIED" : PROFILE.email}</span>
+          </button>
         </div>
       </div>
     </footer>

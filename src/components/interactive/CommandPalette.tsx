@@ -51,25 +51,32 @@ function CommandPaletteDialog({
 
     return [
       {
+        id: "nav-work",
+        label: "Jump to Featured Carousel",
+        description: "Draggable showcase of core verified projects",
+        group: "Navigate",
+        onRun: () => scrollTo("#work"),
+      },
+      {
         id: "nav-stack",
-        label: "Jump to Core Stack",
-        description: "Agentic AI, Data Engineering, Process Mining & Vision",
+        label: "Jump to Capabilities (My cup of tea)",
+        description: "Agentic AI, Data & Process Mining, Vision & Full-Stack ML",
         group: "Navigate",
         onRun: () => scrollTo("#stack"),
       },
       {
         id: "nav-projects",
-        label: "Jump to Code-Verified Projects",
-        description: "Browse featured & all synced GitHub repositories",
+        label: "Jump to Case Studies & Built List",
+        description: "Browse featured & all 33 synced GitHub repositories",
         group: "Navigate",
         onRun: () => scrollTo("#projects"),
       },
       {
-        id: "nav-experience",
-        label: "Jump to Experience & Credentials",
-        description: "ThirdEye AI (JBM Group) & verified certifications",
+        id: "nav-milestones",
+        label: "Jump to Career Milestones",
+        description: "ThirdEye AI (JBM Group), Celonis, Alteryx & Google Cloud",
         group: "Navigate",
-        onRun: () => scrollTo("#experience"),
+        onRun: () => scrollTo("#milestones"),
       },
       {
         id: "nav-contact",

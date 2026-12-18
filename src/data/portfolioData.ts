@@ -1,20 +1,21 @@
 import projectsPayload from "./projects.generated.json";
 import type {
-  CapabilityGroup,
-  CredentialItem,
-  ExperienceItem,
+  CapabilityCard,
   GeneratedProject,
+  MilestoneRow,
+  OrganizationCell,
 } from "../types/portfolio";
 
 export const PROFILE = {
   name: "Sarvesh Kumar Roy",
+  monogram: "SKR",
   currentRole: "Junior AI/ML Engineer",
   currentCompany: "ThirdEye AI",
   parentCompany: "A JBM Group Company",
   roleSince: "October 2026",
-  valueStatement:
-    "Engineering production Agentic AI workflows, enterprise process & data pipelines, and computer vision software—from model orchestration to clean web interfaces.",
-  location: "Faridabad, India",
+  eyebrow: "JUNIOR AI/ML ENGINEER · THIRDEYE AI (A JBM GROUP COMPANY)",
+  location: "FARIDABAD, IN",
+  portraitPath: "./sarvesh-portrait.png",
   email: "sarveshkumarroy007@gmail.com",
   github: "https://github.com/roysarvesh",
   linkedin: "https://www.linkedin.com/in/sarveshkumarroy/",
@@ -25,115 +26,113 @@ export const PROFILE = {
   hackerrankUrl: "https://www.hackerrank.com/sarveshkumarroy2",
 };
 
-export const CAPABILITY_GROUPS: CapabilityGroup[] = [
+export const ORGANIZATIONS_GRID: OrganizationCell[] = [
+  { id: "org-thirdeye", name: "ThirdEye AI", roleOrContext: "Junior AI/ML Engineer · Oct 2026", accent: "indigo" },
+  { id: "org-jbm", name: "JBM Group", roleOrContext: "Parent Enterprise", accent: "indigo" },
+  { id: "org-celonis", name: "Celonis", roleOrContext: "Process Mining Intern", accent: "emerald" },
+  { id: "org-alteryx", name: "Alteryx", roleOrContext: "SparkED ETL Intern", accent: "emerald" },
+  { id: "org-gcp", name: "Google Cloud", roleOrContext: "Diamond · 43 Badges", accent: "indigo" },
+  { id: "org-gdev", name: "Google Dev", roleOrContext: "Premium · 38 Badges", accent: "emerald" },
+  { id: "org-oci", name: "Oracle Cloud", roleOrContext: "OCI 2025 GenAI & DS", accent: "indigo" },
+  { id: "org-infosys", name: "Infosys", roleOrContext: "Springboard Intern", accent: "indigo" },
+  { id: "org-oppo", name: "OPPO · 1M1B", roleOrContext: "Sustainability Intern", accent: "emerald" },
+  { id: "org-ibm", name: "IBM SkillsBuild", roleOrContext: "Job Simulation", accent: "indigo" },
+  { id: "org-hackerrank", name: "HackerRank", roleOrContext: "5-Star SQL", accent: "emerald" },
+  { id: "org-codeforces", name: "Codeforces", roleOrContext: "@roysarvesh", accent: "indigo" },
+];
+
+export const CAPABILITY_CARDS: CapabilityCard[] = [
   {
-    id: "cap-agentic",
-    title: "Agentic AI & GenAI",
-    summary:
-      "Stateful multi-agent orchestration, tool protocols, and confidence-gated retrieval pipelines.",
+    id: "cup-agentic",
+    title: "Agentic AI & MCP",
+    subtitle: "Multi-agent orchestration, RAG & tool protocols",
     accent: "indigo",
-    items: [
-      { name: "Agentic AI & GenAI", context: "Autonomous tool-use & human approval loops" },
-      { name: "LangChain & LangGraph", context: "Multi-step reasoning & stateful agent graphs" },
-      { name: "Model Context Protocol (MCP)", context: "Structured tool & context integration" },
-      { name: "RAG & Vector Stores", context: "ChromaDB, bge embeddings & Ollama runtimes" },
-    ],
+    previewLabel: "LangGraph · MCP · ChromaDB",
+    hoverPills: ["Agentic AI", "GenAI", "LangChain", "LangGraph", "MCP", "ChromaDB"],
   },
   {
-    id: "cap-data",
-    title: "Data Engineering, Process Mining & Cloud",
-    summary:
-      "Operational event-log analytics, automated ETL workflows, and cloud-backed data schemas.",
+    id: "cup-data",
+    title: "Data & Process Mining",
+    subtitle: "Operational event logs, ETL & cloud schemas",
     accent: "emerald",
-    items: [
-      { name: "Celonis & Alteryx", context: "Process mining conformance & automated ETL" },
-      { name: "GCP & Google Firebase", context: "Vertex AI, BigQuery & app infrastructure" },
-      { name: "Data Engineering", context: "PostgreSQL, SQLAlchemy 2, Alembic & SQL views" },
-      { name: "Data Analytics", context: "Forecasting, retention telemetry & Power BI" },
-    ],
+    previewLabel: "Celonis · Alteryx · GCP",
+    hoverPills: ["Celonis", "Alteryx", "GCP", "Google Firebase", "Data Analytics", "Data Engineering"],
   },
   {
-    id: "cap-vision",
-    title: "AI/ML, Computer Vision & Software",
-    summary:
-      "End-to-end model inference, geometric vision verification, and responsive React frontends.",
+    id: "cup-vision",
+    title: "Vision & Full-Stack ML",
+    subtitle: "Geometric OpenCV pipelines & production web UI",
     accent: "indigo",
-    items: [
-      { name: "OpenCV & Computer Vision", context: "DeepFace, MediaPipe, MTCNN & YOLO11" },
-      { name: "Deep Learning & Machine Learning", context: "PyTorch, TensorFlow, Scikit-learn & Prophet" },
-      { name: "AI/ML Software Engineering", context: "FastAPI, Flask & pytest-verified services" },
-      { name: "React & TypeScript", context: "Interactive dashboards & accessible UI systems" },
-    ],
+    previewLabel: "OpenCV · PyTorch · React",
+    hoverPills: ["OpenCV", "Deep Learning", "Machine Learning", "AI/ML Software Eng", "React", "FastAPI"],
   },
 ];
 
-export const PROJECTS_GENERATED_AT = projectsPayload.generatedAt;
-export const PROJECTS: GeneratedProject[] = projectsPayload.projects as GeneratedProject[];
+export const ALSO_GOOD_AT_PILLS: string[] = [
+  "Python",
+  "FastAPI",
+  "Flask",
+  "TypeScript",
+  "PostgreSQL",
+  "SQLAlchemy 2",
+  "Alembic",
+  "PyTorch",
+  "TensorFlow",
+  "Prophet",
+  "DeepFace",
+  "MediaPipe",
+  "YOLO11",
+  "Ollama",
+  "Power BI",
+  "Docker",
+];
 
-export const EXPERIENCE_ITEMS: ExperienceItem[] = [
+export const MILESTONE_KEY_VALUES = [
+  { label: "CURRENT ROLE", value: "Junior AI/ML Engineer" },
+  { label: "ORGANIZATION", value: "ThirdEye AI (JBM)" },
+  { label: "GOOGLE SKILLS", value: "43 Badges · Diamond" },
+  { label: "OPEN SOURCE", value: "33 Public Repos" },
+];
+
+export const CAREER_MILESTONES: MilestoneRow[] = [
   {
-    id: "exp-thirdeye",
-    role: "Junior AI/ML Engineer",
-    organization: "ThirdEye AI (A JBM Group Company)",
-    period: "October 2026 – Present",
-    location: "India · Full-Time",
-    isCurrent: true,
+    id: "ms-thirdeye",
+    year: "Oct 2026",
+    title: "ThirdEye AI (A JBM Group Company)",
+    organization: "Junior AI/ML Engineer",
     summary:
-      "Developing applied AI/ML software, multi-agent RAG workflows, and computer vision pipelines across industrial and enterprise systems.",
+      "Engineering production Agentic AI workflows, RAG pipelines, and OpenCV vision systems for industrial and enterprise applications.",
+    pills: ["Agentic AI", "GenAI", "LangGraph", "MCP", "OpenCV", "FastAPI", "GCP"],
   },
   {
-    id: "exp-celonis-alteryx",
-    role: "Process Mining & Data Automation Internships",
+    id: "ms-process",
+    year: "2024 – 2025",
+    title: "Process Mining & Data Automation",
     organization: "Celonis & Alteryx SparkED (AICTE)",
-    period: "2024 – 2025",
-    location: "Remote · Certified Cohort",
     summary:
-      "Analyzed operational event logs in Celonis and built repeatable ETL preparation workflows in Alteryx Designer.",
+      "Completed structured process conformance analysis in Celonis and repeatable ETL data preparation workflows in Alteryx Designer.",
+    pills: ["Celonis", "Alteryx", "Data Engineering", "Data Analytics", "SQL", "Power BI"],
   },
   {
-    id: "exp-applied-internships",
-    role: "AI/ML, Sustainability Data & Python Programs",
-    organization: "Infosys Springboard · 1M1B (OPPO India) · Slash Mark IT",
-    period: "2024 – 2025",
-    location: "Remote · Technical Internships",
+    id: "ms-cloud",
+    year: "2025",
+    title: "Google Cloud Diamond & OCI Dual Pro",
+    organization: "43 Google Skill Badges · 38 Dev Badges · OCI 2025",
     summary:
-      "Delivered Python data pipelines, ML prototypes, and sustainability analytics alongside B.Tech CSE (2025) studies.",
+      "Earned Diamond League (27,029 pts) on Google Cloud Skills Boost alongside Oracle Cloud 2025 Generative AI and Data Science Professional certifications.",
+    pills: ["Vertex AI", "Gemini RAG", "BigQuery ML", "Firebase", "OCI GenAI", "5-Star SQL"],
+    verifyUrl: PROFILE.googleSkillsUrl,
+    verifyLabel: "See Google Skills ↗",
+  },
+  {
+    id: "ms-internships",
+    year: "2024 – 2025",
+    title: "Applied ML & Sustainability Programs",
+    organization: "Infosys Springboard · OPPO India (1M1B) · Slash Mark IT",
+    summary:
+      "Built applied Python, ML classification, and sustainability analytics projects alongside B.Tech CSE (2025) studies in Faridabad.",
+    pills: ["Python", "Scikit-learn", "PyTorch", "React", "Streamlit", "GitHub Actions"],
   },
 ];
 
-export const CREDENTIALS: CredentialItem[] = [
-  {
-    id: "cred-google-skills",
-    title: "Google Cloud Skills Boost",
-    issuer: "Diamond League · 27,029 Points",
-    detail: "43 Verified Skill Badges (Vertex AI, Gemini RAG, BigQuery ML)",
-    url: PROFILE.googleSkillsUrl,
-  },
-  {
-    id: "cred-google-dev",
-    title: "Google Developer Program",
-    issuer: "Premium Tier",
-    detail: "38 Earned Badges across Firebase, Gemini & Cloud tracks",
-    url: PROFILE.googleDevUrl,
-  },
-  {
-    id: "cred-oci",
-    title: "OCI 2025 Certified Professional",
-    issuer: "Oracle Cloud Infrastructure",
-    detail: "Generative AI Professional & Data Science Professional",
-  },
-  {
-    id: "cred-hackerrank",
-    title: "5-Star SQL & SQL (Advanced)",
-    issuer: "HackerRank",
-    detail: "Window functions, CTEs & analytical SQL optimization",
-    url: PROFILE.hackerrankUrl,
-  },
-  {
-    id: "cred-codeforces",
-    title: "Competitive Programming",
-    issuer: "Codeforces (@roysarvesh)",
-    detail: "Algorithmic problem solving in C++ & Python",
-    url: PROFILE.codeforcesUrl,
-  },
-];
+export const PROJECTS: GeneratedProject[] = projectsPayload.projects as GeneratedProject[];

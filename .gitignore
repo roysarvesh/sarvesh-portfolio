@@ -25,3 +25,4 @@ dist-ssr
 artifacts/
 __pycache__/
 *.py[cod]
+.agents/teamwork/

@@ -1,295 +1,209 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, BriefcaseBusiness, Check, Copy, Mail, MapPin } from "lucide-react";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Award, Check, Copy, Mail } from "lucide-react";
 import { PROFILE } from "../../data/portfolioData";
 import { GitHubIcon, LinkedInIcon } from "../layout/BrandIcons";
 
 interface HeroSectionProps {
   onCopyEmail: () => void;
   emailCopied: boolean;
+  onOpenContactModal: () => void;
 }
 
-const HERO_CONTAINER = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.07 },
-  },
-};
-
-const HERO_ITEM = {
-  hidden: { opacity: 0, y: 14 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring" as const, stiffness: 260, damping: 24 },
-  },
-};
-
-export function HeroSection({ onCopyEmail, emailCopied }: HeroSectionProps) {
-  const prefersReducedMotion = useReducedMotion();
+export function HeroSection({
+  onCopyEmail,
+  emailCopied,
+  onOpenContactModal,
+}: HeroSectionProps) {
+  const [fanned, setFanned] = useState(false);
 
   return (
     <section
       id="top"
-      className="bg-editorial-grid py-14 md:py-24 lg:py-28"
+      className="mx-auto max-w-6xl px-5 pb-12 pt-12 sm:px-8 sm:pt-16 md:pb-20 md:pt-20"
       aria-labelledby="hero-heading"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
-        <motion.div
-          variants={HERO_CONTAINER}
-          initial="hidden"
-          animate="show"
-          className="lg:col-span-7"
+      <div className="flex flex-col items-center text-center">
+        {/* Centered Vertical Oval Portrait with Hover/Tap Fanned Social Ovals */}
+        <div
+          className="relative flex items-center justify-center py-4"
+          onMouseEnter={() => setFanned(true)}
+          onMouseLeave={() => setFanned(false)}
         >
-          <motion.div
-            variants={HERO_ITEM}
-            className="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-600/35 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200"
+          {/* Left Fanned Card 1: GitHub */}
+          <motion.a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub profile"
+            initial={false}
+            animate={
+              fanned
+                ? { x: -136, y: -10, rotate: -14, opacity: 1, scale: 1 }
+                : { x: -24, y: 8, rotate: -4, opacity: 0, scale: 0.86 }
+            }
+            transition={{ type: "spring", stiffness: 280, damping: 22 }}
+            className="hidden sm:flex absolute z-10 h-20 w-16 flex-col items-center justify-center gap-1 rounded-[28px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-pill hover:border-indigo-500/50"
           >
-            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            <GitHubIcon className="h-5 w-5 text-[var(--text-primary)]" />
+            <span className="font-mono text-[9px] font-semibold text-[var(--text-muted)]">
+              GitHub
             </span>
-            <BriefcaseBusiness className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span className="font-mono font-semibold">
-              {PROFILE.currentRole} · {PROFILE.currentCompany} ({PROFILE.parentCompany}) · Since{" "}
-              {PROFILE.roleSince}
+          </motion.a>
+
+          {/* Left Fanned Card 2: Google Skills */}
+          <motion.a
+            href={PROFILE.googleSkillsUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Google Cloud Skills profile"
+            initial={false}
+            animate={
+              fanned
+                ? { x: -82, y: 26, rotate: -8, opacity: 1, scale: 1 }
+                : { x: -12, y: 12, rotate: -2, opacity: 0, scale: 0.86 }
+            }
+            transition={{ type: "spring", stiffness: 280, damping: 22, delay: 0.03 }}
+            className="hidden sm:flex absolute z-10 h-20 w-16 flex-col items-center justify-center gap-1 rounded-[28px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-pill hover:border-emerald-500/50"
+          >
+            <Award className="h-5 w-5 text-[var(--accent-emerald)]" />
+            <span className="font-mono text-[9px] font-semibold text-[var(--text-muted)]">
+              43 Badges
             </span>
-          </motion.div>
+          </motion.a>
 
-          <motion.h1
-            id="hero-heading"
-            variants={HERO_ITEM}
-            className="mt-6 text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl lg:leading-[1.08]"
+          {/* Right Fanned Card 1: LinkedIn */}
+          <motion.a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn profile"
+            initial={false}
+            animate={
+              fanned
+                ? { x: 82, y: 26, rotate: 8, opacity: 1, scale: 1 }
+                : { x: 12, y: 12, rotate: 2, opacity: 0, scale: 0.86 }
+            }
+            transition={{ type: "spring", stiffness: 280, damping: 22, delay: 0.03 }}
+            className="hidden sm:flex absolute z-10 h-20 w-16 flex-col items-center justify-center gap-1 rounded-[28px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-pill hover:border-indigo-500/50"
           >
-            {PROFILE.name}
-          </motion.h1>
-
-          <motion.p
-            variants={HERO_ITEM}
-            className="mt-5 max-w-[65ch] text-base leading-[1.65] text-[var(--text-secondary)] sm:text-lg"
-          >
-            {PROFILE.valueStatement}
-          </motion.p>
-
-          <motion.div variants={HERO_ITEM} className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400"
-            >
-              <span>Inspect Projects</span>
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-
-            <button
-              id="hero-copy-email"
-              type="button"
-              onClick={onCopyEmail}
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 font-mono text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-emerald-500/45 hover:bg-[var(--bg-elevated)]"
-            >
-              {emailCopied ? (
-                <Check className="h-4 w-4 text-[var(--accent-emerald)]" aria-hidden="true" />
-              ) : (
-                <Copy className="h-4 w-4 text-[var(--accent-emerald)]" aria-hidden="true" />
-              )}
-              <span>{emailCopied ? "Email Copied" : PROFILE.email}</span>
-            </button>
-
-            <a
-              href={`mailto:${PROFILE.email}`}
-              aria-label="Send email to Sarvesh Kumar Roy"
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>Mail</span>
-            </a>
-          </motion.div>
-
-          <motion.div
-            variants={HERO_ITEM}
-            className="mt-8 flex flex-wrap items-center gap-6 border-t border-[var(--border-hairline)] pt-6 text-sm text-[var(--text-secondary)]"
-          >
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 font-medium transition-colors hover:text-[var(--text-primary)]"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              <span>github.com/roysarvesh</span>
-            </a>
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 font-medium transition-colors hover:text-[var(--text-primary)]"
-            >
-              <LinkedInIcon className="h-4 w-4" />
-              <span>linkedin.com/in/sarveshkumarroy</span>
-            </a>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
-              <MapPin className="h-3.5 w-3.5 text-[var(--accent-emerald)]" aria-hidden="true" />
-              <span>{PROFILE.location}</span>
+            <LinkedInIcon className="h-5 w-5 text-[#0A66C2]" />
+            <span className="font-mono text-[9px] font-semibold text-[var(--text-muted)]">
+              LinkedIn
             </span>
-          </motion.div>
-        </motion.div>
+          </motion.a>
 
-        {/* Minimalist Animated Geometric Signal Orbit */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.45, delay: 0.12 }}
-          className="hidden lg:col-span-5 lg:flex lg:justify-end"
+          {/* Right Fanned Card 2: Contact / Message */}
+          <motion.button
+            type="button"
+            onClick={onOpenContactModal}
+            aria-label="Open message drawer"
+            initial={false}
+            animate={
+              fanned
+                ? { x: 136, y: -10, rotate: 14, opacity: 1, scale: 1 }
+                : { x: 24, y: 8, rotate: 4, opacity: 0, scale: 0.86 }
+            }
+            transition={{ type: "spring", stiffness: 280, damping: 22 }}
+            className="hidden sm:flex absolute z-10 h-20 w-16 flex-col items-center justify-center gap-1 rounded-[28px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-pill hover:border-emerald-500/50"
+          >
+            <Mail className="h-5 w-5 text-[var(--accent-indigo)]" />
+            <span className="font-mono text-[9px] font-semibold text-[var(--text-muted)]">
+              Message
+            </span>
+          </motion.button>
+
+          {/* Center Oval Portrait */}
+          <motion.button
+            type="button"
+            onClick={() => setFanned((prev) => !prev)}
+            aria-label="Toggle quick profile links around portrait"
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            whileHover={{ scale: 1.03 }}
+            transition={{ type: "spring", stiffness: 260, damping: 22 }}
+            className="relative z-20 h-32 w-24 overflow-hidden rounded-[999px] border-2 border-[var(--bg-surface)] bg-[var(--bg-elevated)] shadow-cardLight dark:shadow-cardDark sm:h-36 sm:w-28"
+          >
+            <img
+              src={PROFILE.portraitPath}
+              alt="Sarvesh Kumar Roy portrait"
+              className="h-full w-full object-cover object-top"
+            />
+          </motion.button>
+
+          {/* Green Available Status Dot */}
+          <span
+            title="Junior AI/ML Engineer @ ThirdEye AI (JBM Group)"
+            className="absolute right-1 top-5 z-30 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[var(--bg-canvas)] bg-[#22C55E]"
+          >
+            <span className="h-2 w-2 animate-ping rounded-full bg-[#22C55E] opacity-75" />
+          </span>
+        </div>
+
+        {/* Eyebrow */}
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.08 }}
+          className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)] sm:text-xs"
         >
-          <div className="relative w-full max-w-[380px] rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 p-6 shadow-cardLight dark:shadow-cardDark backdrop-blur-sm">
-            <svg
-              viewBox="0 0 320 320"
-              className="h-auto w-full select-none"
-              role="img"
-              aria-label="Animated geometric representation of Agentic AI, Data Engineering, and Computer Vision"
-            >
-              <defs>
-                <radialGradient id="orbit-glow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="var(--accent-indigo)" stopOpacity="0.22" />
-                  <stop offset="100%" stopColor="var(--accent-indigo)" stopOpacity="0" />
-                </radialGradient>
-              </defs>
+          {PROFILE.eyebrow} · SINCE {PROFILE.roleSince.toUpperCase()}
+        </motion.p>
 
-              <circle cx="160" cy="160" r="128" fill="url(#orbit-glow)" />
+        {/* Signature Mixed Sans + Italic Serif Display Headline */}
+        <motion.h1
+          id="hero-heading"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.14 }}
+          className="mt-4 text-5xl font-light tracking-[-0.03em] text-[var(--text-primary)] sm:text-7xl lg:text-[5.5rem] lg:leading-[1.02]"
+        >
+          <span className="block">Our paths</span>
+          <span className="block font-serif italic font-normal text-[var(--text-primary)]">
+            just crossed.
+          </span>
+        </motion.h1>
 
-              {/* Outer & Inner Orbit Rings */}
-              <motion.circle
-                cx="160"
-                cy="160"
-                r="112"
-                fill="none"
-                stroke="var(--border-strong)"
-                strokeWidth="1.2"
-                strokeDasharray="6 6"
-                animate={prefersReducedMotion ? undefined : { rotate: 360 }}
-                transition={{ duration: 36, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-                style={{ originX: "160px", originY: "160px" }}
-              />
-              <motion.circle
-                cx="160"
-                cy="160"
-                r="72"
-                fill="none"
-                stroke="var(--accent-indigo)"
-                strokeOpacity="0.4"
-                strokeWidth="1.2"
-                strokeDasharray="4 5"
-                animate={prefersReducedMotion ? undefined : { rotate: -360 }}
-                transition={{ duration: 24, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-                style={{ originX: "160px", originY: "160px" }}
-              />
+        {/* Mobile/Quick Social & Email Action Row */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.2 }}
+          className="mt-7 flex flex-wrap items-center justify-center gap-2.5"
+        >
+          <button
+            id="hero-copy-email"
+            type="button"
+            onClick={onCopyEmail}
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 font-mono text-xs font-medium text-[var(--text-primary)] shadow-sm transition-colors hover:border-emerald-500/45"
+          >
+            {emailCopied ? (
+              <Check className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
+            ) : (
+              <Copy className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
+            )}
+            <span>{emailCopied ? "Copied!" : PROFILE.email}</span>
+          </button>
 
-              {/* Animated Harmonic Waveform */}
-              <motion.path
-                d="M 48 160 Q 104 98, 160 160 T 272 160"
-                fill="none"
-                stroke="var(--accent-emerald)"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                initial={{ pathLength: 0, opacity: 0.3 }}
-                animate={{ pathLength: 1, opacity: 0.9 }}
-                transition={{ duration: 1.4, ease: "easeOut" }}
-              />
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          >
+            <GitHubIcon className="h-3.5 w-3.5" />
+            <span>GitHub</span>
+          </a>
 
-              {/* Core Center Hub */}
-              <circle
-                cx="160"
-                cy="160"
-                r="26"
-                fill="var(--bg-elevated)"
-                stroke="var(--accent-indigo)"
-                strokeWidth="1.8"
-              />
-              <text
-                x="160"
-                y="164"
-                textAnchor="middle"
-                fill="var(--text-primary)"
-                fontSize="11"
-                fontWeight="700"
-                fontFamily="JetBrains Mono, monospace"
-              >
-                AI/ML
-              </text>
-
-              {/* 3 Orbital Domain Nodes */}
-              <g transform="translate(160, 48)">
-                <rect
-                  x="-42"
-                  y="-14"
-                  width="84"
-                  height="28"
-                  rx="14"
-                  fill="var(--bg-surface)"
-                  stroke="var(--accent-indigo)"
-                  strokeWidth="1.3"
-                />
-                <text
-                  x="0"
-                  y="4"
-                  textAnchor="middle"
-                  fill="var(--text-primary)"
-                  fontSize="10"
-                  fontWeight="600"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  Agentic
-                </text>
-              </g>
-
-              <g transform="translate(64, 218)">
-                <rect
-                  x="-38"
-                  y="-14"
-                  width="76"
-                  height="28"
-                  rx="14"
-                  fill="var(--bg-surface)"
-                  stroke="var(--accent-emerald)"
-                  strokeWidth="1.3"
-                />
-                <text
-                  x="0"
-                  y="4"
-                  textAnchor="middle"
-                  fill="var(--text-primary)"
-                  fontSize="10"
-                  fontWeight="600"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  Data
-                </text>
-              </g>
-
-              <g transform="translate(256, 218)">
-                <rect
-                  x="-38"
-                  y="-14"
-                  width="76"
-                  height="28"
-                  rx="14"
-                  fill="var(--bg-surface)"
-                  stroke="var(--accent-indigo)"
-                  strokeWidth="1.3"
-                />
-                <text
-                  x="0"
-                  y="4"
-                  textAnchor="middle"
-                  fill="var(--text-primary)"
-                  fontSize="10"
-                  fontWeight="600"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  Vision
-                </text>
-              </g>
-            </svg>
-          </div>
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          >
+            <LinkedInIcon className="h-3.5 w-3.5" />
+            <span>LinkedIn</span>
+          </a>
         </motion.div>
       </div>
     </section>
