@@ -4,7 +4,7 @@
   "projects": [
     {
       "id": "solvogrid",
-      "title": "SolvoGrid (formerly Third-Eye-AI)",
+      "title": "SolvoGrid",
       "repoName": "SolvoGrid",
       "repoUrl": "https://github.com/roysarvesh/SolvoGrid",
       "domainTag": "Agentic RAG",
