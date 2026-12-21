@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:17:38.237Z",
+  "generatedAt": "2026-12-21T16:44:56.412Z",
   "owner": "roysarvesh",
   "projects": [
     {
@@ -217,6 +217,108 @@
       "solutionSummary": "63-file simulation suite separating PPO trainers, PettingZoo environments, LSTM return forecasting, RiskEngine limits, 8 test modules, and an 8-page Plotly dashboard.",
       "asciiDiagram": "[yfinance / Features] --> [LSTM Forecaster] --> [PettingZoo / Gymnasium Env]\n                                                         |\n  [8-Page Dashboard] <-- [Backtester & DB] <-- [Risk Engine] <-- [SB3 PPO]",
       "updatedAt": "2026-12-16T10:01:11Z"
+    },
+    {
+      "id": "karinvox",
+      "title": "KarinVox",
+      "repoName": "KarinVox",
+      "repoUrl": "https://github.com/roysarvesh/KarinVox",
+      "domainTag": "Python Project",
+      "category": "agentic",
+      "codeStatus": "verified",
+      "featured": false,
+      "tagline": "100% offline, zero-telemetry, cross-platform AI screen-and-voice agent (macOS, Windows, Linux X11/Wayland)",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        "apps/desktop/src-tauri/build.rs",
+        "apps/desktop/src-tauri/src/commands.rs",
+        "apps/desktop/src-tauri/src/hotkeys.rs",
+        "apps/desktop/src-tauri/src/main.rs",
+        "apps/desktop/src/ipc-bridge.js",
+        "apps/desktop/src/main.js",
+        "apps/desktop/src/voice-tester.js",
+        "apps/native/app_catalog.py"
+      ],
+      "updatedAt": "2026-12-21T12:08:41Z"
+    },
+    {
+      "id": "proofsnap",
+      "title": "ProofSnap",
+      "repoName": "ProofSnap",
+      "repoUrl": "https://github.com/roysarvesh/ProofSnap",
+      "domainTag": "TypeScript Project",
+      "category": "agentic",
+      "codeStatus": "verified",
+      "featured": false,
+      "tagline": "I",
+      "language": "TypeScript",
+      "stack": [
+        "TypeScript",
+        "@google/genai",
+        "cors",
+        "dotenv"
+      ],
+      "verifiedFiles": [
+        "eslint.config.js",
+        "scripts/seedDemoData.ts",
+        "server.ts",
+        "server/agents/sixSeatAgents.ts",
+        "server/api/routes.ts",
+        "server/demo/demoSeedEngine.ts",
+        "server/demo/demoSession.ts",
+        "server/orchestration/types.ts"
+      ],
+      "updatedAt": "2026-12-21T11:24:24Z"
+    },
+    {
+      "id": "agent-skills",
+      "title": "agent skills",
+      "repoName": "agent-skills",
+      "repoUrl": "https://github.com/roysarvesh/agent-skills",
+      "domainTag": "Python Project",
+      "category": "agentic",
+      "codeStatus": "prototype",
+      "featured": false,
+      "tagline": "Unified repository of production-ready Agent Skills (SKILL.md) under .agents/skills/",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        ".agents/skills/codebase-delta-evaluator/scripts/evaluate_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/extract_delta.py",
+        ".agents/skills/codebase-delta-evaluator/scripts/run_repo_checks.py"
+      ],
+      "updatedAt": "2026-12-17T10:15:33Z"
+    },
+    {
+      "id": "klangfeld",
+      "title": "Klangfeld",
+      "repoName": "Klangfeld",
+      "repoUrl": "https://github.com/roysarvesh/Klangfeld",
+      "domainTag": "Python Project",
+      "category": "agentic",
+      "codeStatus": "verified",
+      "featured": false,
+      "tagline": "Linux voice dictation daemon & UI (Ubuntu 22.04+, Wayland & X11) — expanded port of Voxa with offline whisper.cpp, local LLM fallback, app-aware profiles, macros, and diagnostics.",
+      "language": "Python",
+      "stack": [
+        "Python"
+      ],
+      "verifiedFiles": [
+        "electron/main.js",
+        "electron/preload.js",
+        "klangfeld/__init__.py",
+        "klangfeld/audio.py",
+        "klangfeld/cli.py",
+        "klangfeld/config.py",
+        "klangfeld/daemon.py",
+        "klangfeld/doctor.py"
+      ],
+      "updatedAt": "2026-12-17T09:00:14Z"
     },
     {
       "id": "ai-driven-biodiversity-monitoring-and-species-classification-system-",
@@ -464,32 +566,6 @@
         "opencv_project/In Depth/Perspectivetransformation.py"
       ],
       "updatedAt": "2026-12-17T08:17:03Z"
-    },
-    {
-      "id": "klangfeld",
-      "title": "Klangfeld",
-      "repoName": "Klangfeld",
-      "repoUrl": "https://github.com/roysarvesh/Klangfeld",
-      "domainTag": "Python Project",
-      "category": "agentic",
-      "codeStatus": "verified",
-      "featured": false,
-      "tagline": "Linux voice dictation daemon & UI (Ubuntu 22.04+, Wayland & X11) — expanded port of Voxa with offline whisper.cpp, local LLM fallback, app-aware profiles, macros, and diagnostics.",
-      "language": "Python",
-      "stack": [
-        "Python"
-      ],
-      "verifiedFiles": [
-        "electron/main.js",
-        "electron/preload.js",
-        "klangfeld/__init__.py",
-        "klangfeld/audio.py",
-        "klangfeld/cli.py",
-        "klangfeld/config.py",
-        "klangfeld/daemon.py",
-        "klangfeld/doctor.py"
-      ],
-      "updatedAt": "2026-12-17T08:12:49Z"
     },
     {
       "id": "weather-data-analysis",
